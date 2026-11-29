@@ -104,7 +104,7 @@ func main() {
 	createdTo := "2100-08-29 13:45:52" // string | Retrieve entities to their creation date (optional)
 	modifiedFrom := "2010-07-29 13:45:52" // string | Retrieve entities from their modification date (optional)
 	modifiedTo := "2100-08-29 13:45:52" // string | Retrieve entities to their modification date (optional)
-	reportRequestId := "105245017661" // string | Report request id (optional)
+	reportRequestId := "019bbcbc-1a21-77c9-9de6-0726d1379c91fff" // string | Report request id (optional)
 	disableReportCache := false // bool | Disable report cache for current request (optional) (default to false)
 
 	configuration := openapiclient.NewConfiguration()
@@ -273,7 +273,7 @@ func main() {
 	responseFields := "{return_code,return_message,pagination,result}" // string | Set this parameter to choose which entity fields to retrieve. Use comma-separated field names in curly braces, nested to match the response structure, e.g. {result{product{id,name}}}. The wildcard * returns every field at a level: {*} gives the whole response, {result{product{*}}} all product fields. (optional)
 	params := "id,order_products" // string | Important! Parameter deprecated, use response_fields instead. Set this parameter in order to choose which entity fields you want to retrieve (optional) (default to "id,order_products")
 	exclude := "id,order_id" // string | Important! Parameter deprecated, use response_fields instead. Set this parameter in order to choose which entity fields you want to ignore. Works only if parameter `params` equal force_all (optional)
-	reportRequestId := "105245017661" // string | Report request id (optional)
+	reportRequestId := "019bbcbc-1a21-77c9-9de6-0726d1379c91fff" // string | Report request id (optional)
 	disableReportCache := false // bool | Disable report cache for current request (optional) (default to false)
 
 	configuration := openapiclient.NewConfiguration()
