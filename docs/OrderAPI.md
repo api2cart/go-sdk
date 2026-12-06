@@ -769,7 +769,7 @@ func main() {
 	financialStatus := "paid" // string | Retrieves orders specified by financial status (optional)
 	financialStatusIds := []string{"Inner_example"} // []string | Retrieves orders specified by financial status ids (optional)
 	fulfillmentStatus := "fulfilled" // string | Create order with fulfillment status (optional)
-	returnStatus := "RETURNED" // string | Retrieves orders specified by return status (optional)
+	returnStatus := "returned" // string | Retrieves orders specified by return status (optional)
 	fulfillmentChannel := "local" // string | Retrieves order with a fulfillment channel (optional)
 	shippingMethod := "flatrate_flatrate" // string | Retrieve entities according to shipping method (optional)
 	skipOrderIds := "24,25" // string | Skipped orders by ids (optional)

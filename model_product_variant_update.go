@@ -94,6 +94,8 @@ type ProductVariantUpdate struct {
 	SpriceCreate *string `json:"sprice_create,omitempty"`
 	// Defines the term of special price offer duration
 	SpriceExpire *string `json:"sprice_expire,omitempty"`
+	// Defines product's advanced prices
+	AdvancedPrices []ProductAddAdvancedPricesInner `json:"advanced_prices,omitempty"`
 	// Unit for the price per unit. Must be in allowed list
 	MeasureUnit *string `json:"measure_unit,omitempty"`
 	// Defines new product's unit price
@@ -1379,6 +1381,38 @@ func (o *ProductVariantUpdate) SetSpriceExpire(v string) {
 	o.SpriceExpire = &v
 }
 
+// GetAdvancedPrices returns the AdvancedPrices field value if set, zero value otherwise.
+func (o *ProductVariantUpdate) GetAdvancedPrices() []ProductAddAdvancedPricesInner {
+	if o == nil || IsNil(o.AdvancedPrices) {
+		var ret []ProductAddAdvancedPricesInner
+		return ret
+	}
+	return o.AdvancedPrices
+}
+
+// GetAdvancedPricesOk returns a tuple with the AdvancedPrices field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProductVariantUpdate) GetAdvancedPricesOk() ([]ProductAddAdvancedPricesInner, bool) {
+	if o == nil || IsNil(o.AdvancedPrices) {
+		return nil, false
+	}
+	return o.AdvancedPrices, true
+}
+
+// HasAdvancedPrices returns a boolean if a field has been set.
+func (o *ProductVariantUpdate) HasAdvancedPrices() bool {
+	if o != nil && !IsNil(o.AdvancedPrices) {
+		return true
+	}
+
+	return false
+}
+
+// SetAdvancedPrices gets a reference to the given []ProductAddAdvancedPricesInner and assigns it to the AdvancedPrices field.
+func (o *ProductVariantUpdate) SetAdvancedPrices(v []ProductAddAdvancedPricesInner) {
+	o.AdvancedPrices = v
+}
+
 // GetMeasureUnit returns the MeasureUnit field value if set, zero value otherwise.
 func (o *ProductVariantUpdate) GetMeasureUnit() string {
 	if o == nil || IsNil(o.MeasureUnit) {
@@ -2235,6 +2269,9 @@ func (o ProductVariantUpdate) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.SpriceExpire) {
 		toSerialize["sprice_expire"] = o.SpriceExpire
+	}
+	if !IsNil(o.AdvancedPrices) {
+		toSerialize["advanced_prices"] = o.AdvancedPrices
 	}
 	if !IsNil(o.MeasureUnit) {
 		toSerialize["measure_unit"] = o.MeasureUnit

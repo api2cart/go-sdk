@@ -305,6 +305,7 @@ docs/ProductAPI.md
 docs/ProductAdd.md
 docs/ProductAdd200Response.md
 docs/ProductAdd200ResponseResult.md
+docs/ProductAddAdvancedPricesInner.md
 docs/ProductAddBatch.md
 docs/ProductAddBatchPayloadInner.md
 docs/ProductAddBatchPayloadInnerAdvancedPricesInner.md
@@ -774,6 +775,7 @@ model_product.go
 model_product_add.go
 model_product_add_200_response.go
 model_product_add_200_response_result.go
+model_product_add_advanced_prices_inner.go
 model_product_add_batch.go
 model_product_add_batch_payload_inner.go
 model_product_add_batch_payload_inner_advanced_prices_inner.go

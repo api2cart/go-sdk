@@ -26,6 +26,7 @@ Name | Type | Description | Notes
 **SpriceModified** | Pointer to **string** | Defines the date of special price modification | [optional] 
 **SpriceExpire** | Pointer to **string** | Defines the term of special price offer duration | [optional] 
 **TierPrices** | Pointer to [**[]ProductAddTierPricesInner**](ProductAddTierPricesInner.md) | Defines product&#39;s tier prices | [optional] 
+**AdvancedPrices** | Pointer to [**[]ProductAddAdvancedPricesInner**](ProductAddAdvancedPricesInner.md) | Defines product&#39;s advanced prices | [optional] 
 **MeasureUnit** | Pointer to **string** | Unit for the price per unit. Must be in allowed list | [optional] 
 **UnitPrice** | Pointer to **float32** | Defines new product&#39;s unit price | [optional] 
 **PricesIncTax** | Pointer to **bool** | Indicates whether prices include tax. | [optional] [default to false]
@@ -34,6 +35,8 @@ Name | Type | Description | Notes
 **InStock** | Pointer to **bool** | Set stock status | [optional] 
 **BackorderStatus** | Pointer to **string** | Set backorder status | [optional] 
 **ManageStock** | Pointer to **bool** | Defines inventory tracking for product variant | [optional] 
+**MinOrderQuantity** | Pointer to **float32** | The minimum quantity an order must contain, to be eligible to purchase this product. | [optional] 
+**MaxOrderQuantity** | Pointer to **float32** | The maximum quantity an order can contain when purchasing the product. | [optional] 
 **LowStockThreshold** | Pointer to **float32** | Specify the quantity threshold below which the product is considered low in stock | [optional] 
 **Weight** | Pointer to **float32** | Weight | [optional] [default to 0]
 **Width** | Pointer to **float32** | Defines product&#39;s width | [optional] 
@@ -629,6 +632,31 @@ SetTierPrices sets TierPrices field to given value.
 
 HasTierPrices returns a boolean if a field has been set.
 
+### GetAdvancedPrices
+
+`func (o *ProductVariantAdd) GetAdvancedPrices() []ProductAddAdvancedPricesInner`
+
+GetAdvancedPrices returns the AdvancedPrices field if non-nil, zero value otherwise.
+
+### GetAdvancedPricesOk
+
+`func (o *ProductVariantAdd) GetAdvancedPricesOk() (*[]ProductAddAdvancedPricesInner, bool)`
+
+GetAdvancedPricesOk returns a tuple with the AdvancedPrices field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAdvancedPrices
+
+`func (o *ProductVariantAdd) SetAdvancedPrices(v []ProductAddAdvancedPricesInner)`
+
+SetAdvancedPrices sets AdvancedPrices field to given value.
+
+### HasAdvancedPrices
+
+`func (o *ProductVariantAdd) HasAdvancedPrices() bool`
+
+HasAdvancedPrices returns a boolean if a field has been set.
+
 ### GetMeasureUnit
 
 `func (o *ProductVariantAdd) GetMeasureUnit() string`
@@ -828,6 +856,56 @@ SetManageStock sets ManageStock field to given value.
 `func (o *ProductVariantAdd) HasManageStock() bool`
 
 HasManageStock returns a boolean if a field has been set.
+
+### GetMinOrderQuantity
+
+`func (o *ProductVariantAdd) GetMinOrderQuantity() float32`
+
+GetMinOrderQuantity returns the MinOrderQuantity field if non-nil, zero value otherwise.
+
+### GetMinOrderQuantityOk
+
+`func (o *ProductVariantAdd) GetMinOrderQuantityOk() (*float32, bool)`
+
+GetMinOrderQuantityOk returns a tuple with the MinOrderQuantity field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMinOrderQuantity
+
+`func (o *ProductVariantAdd) SetMinOrderQuantity(v float32)`
+
+SetMinOrderQuantity sets MinOrderQuantity field to given value.
+
+### HasMinOrderQuantity
+
+`func (o *ProductVariantAdd) HasMinOrderQuantity() bool`
+
+HasMinOrderQuantity returns a boolean if a field has been set.
+
+### GetMaxOrderQuantity
+
+`func (o *ProductVariantAdd) GetMaxOrderQuantity() float32`
+
+GetMaxOrderQuantity returns the MaxOrderQuantity field if non-nil, zero value otherwise.
+
+### GetMaxOrderQuantityOk
+
+`func (o *ProductVariantAdd) GetMaxOrderQuantityOk() (*float32, bool)`
+
+GetMaxOrderQuantityOk returns a tuple with the MaxOrderQuantity field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMaxOrderQuantity
+
+`func (o *ProductVariantAdd) SetMaxOrderQuantity(v float32)`
+
+SetMaxOrderQuantity sets MaxOrderQuantity field to given value.
+
+### HasMaxOrderQuantity
+
+`func (o *ProductVariantAdd) HasMaxOrderQuantity() bool`
+
+HasMaxOrderQuantity returns a boolean if a field has been set.
 
 ### GetLowStockThreshold
 

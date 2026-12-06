@@ -41,6 +41,7 @@ Name | Type | Description | Notes
 **FixedCostShippingPrice** | Pointer to **float32** | Specifies fixed cost shipping price | [optional] 
 **SpriceCreate** | Pointer to **string** | Defines the date of special price creation | [optional] 
 **SpriceExpire** | Pointer to **string** | Defines the term of special price offer duration | [optional] 
+**AdvancedPrices** | Pointer to [**[]ProductAddAdvancedPricesInner**](ProductAddAdvancedPricesInner.md) | Defines product&#39;s advanced prices | [optional] 
 **MeasureUnit** | Pointer to **string** | Unit for the price per unit. Must be in allowed list | [optional] 
 **UnitPrice** | Pointer to **float32** | Defines new product&#39;s unit price | [optional] 
 **Weight** | Pointer to **float32** | Weight | [optional] [default to 0]
@@ -1008,6 +1009,31 @@ SetSpriceExpire sets SpriceExpire field to given value.
 `func (o *ProductVariantUpdate) HasSpriceExpire() bool`
 
 HasSpriceExpire returns a boolean if a field has been set.
+
+### GetAdvancedPrices
+
+`func (o *ProductVariantUpdate) GetAdvancedPrices() []ProductAddAdvancedPricesInner`
+
+GetAdvancedPrices returns the AdvancedPrices field if non-nil, zero value otherwise.
+
+### GetAdvancedPricesOk
+
+`func (o *ProductVariantUpdate) GetAdvancedPricesOk() (*[]ProductAddAdvancedPricesInner, bool)`
+
+GetAdvancedPricesOk returns a tuple with the AdvancedPrices field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAdvancedPrices
+
+`func (o *ProductVariantUpdate) SetAdvancedPrices(v []ProductAddAdvancedPricesInner)`
+
+SetAdvancedPrices sets AdvancedPrices field to given value.
+
+### HasAdvancedPrices
+
+`func (o *ProductVariantUpdate) HasAdvancedPrices() bool`
+
+HasAdvancedPrices returns a boolean if a field has been set.
 
 ### GetMeasureUnit
 

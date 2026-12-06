@@ -52,6 +52,8 @@ type ProductUpdate struct {
 	RetailPrice *float32 `json:"retail_price,omitempty"`
 	// Defines product's tier prices
 	TierPrices []ProductAddTierPricesInner `json:"tier_prices,omitempty"`
+	// Defines product's advanced prices
+	AdvancedPrices []ProductAddAdvancedPricesInner `json:"advanced_prices,omitempty"`
 	// Defines reserve price value
 	ReservePrice *float32 `json:"reserve_price,omitempty"`
 	// Defines buy it now value
@@ -217,6 +219,14 @@ type ProductUpdate struct {
 	ResponsiblePersonIds *string `json:"responsible_person_ids,omitempty"`
 	// The ID of the economic operator (the manufacturer, importer or another party responsible for the product in the EU) to link to the offer: the `id` field of an item in additional_fields.economic_operators, which the cart.info method returns when called with api_version 1.1 or higher and additional_fields in params. If omitted, the economic operator linked to the offer is not changed. If the passed economic operator does not have the VALID status, it is linked anyway and the response contains a warning.
 	EconomicOperatorId *string `json:"economic_operator_id,omitempty"`
+	// Who the manufacturer of the product is under the EU General Product Safety Regulation (GPSR): <code>seller</code> - the shop itself, <code>economic_operator</code> - the economic operator passed in manufacturer_ids. When manufacturer_ids is passed without this parameter, economic_operator is set.
+	GpsrManufacturerType *string `json:"gpsr_manufacturer_type,omitempty"`
+	// Who the EU responsible person for the product is under the EU General Product Safety Regulation (GPSR): <code>seller</code> - the shop itself, only for a shop with its legal address in the EU, <code>economic_operator</code> - the economic operator passed in responsible_person_ids. When responsible_person_ids is passed without this parameter, economic_operator is set.
+	GpsrResponsiblePersonType *string `json:"gpsr_responsible_person_type,omitempty"`
+	// The serial number, batch number or lot identifier that traces the product under the EU General Product Safety Regulation (GPSR), up to 255 characters.
+	GpsrSerialNumber *string `json:"gpsr_serial_number,omitempty"`
+	// Safety warnings and safety information of the product under the EU General Product Safety Regulation (GPSR), shown to buyers on the product page, up to 102,400 characters.
+	GpsrSafetyWarnings *string `json:"gpsr_safety_warnings,omitempty"`
 	// A unique identifier associated with a specific request. Repeated requests with the same <strong>idempotency_key</strong> return a cached response without re-executing the business logic. <strong>Please note that the cache lifetime is 15 minutes.</strong>
 	IdempotencyKey *string `json:"idempotency_key,omitempty"`
 }
@@ -800,6 +810,38 @@ func (o *ProductUpdate) HasTierPrices() bool {
 // SetTierPrices gets a reference to the given []ProductAddTierPricesInner and assigns it to the TierPrices field.
 func (o *ProductUpdate) SetTierPrices(v []ProductAddTierPricesInner) {
 	o.TierPrices = v
+}
+
+// GetAdvancedPrices returns the AdvancedPrices field value if set, zero value otherwise.
+func (o *ProductUpdate) GetAdvancedPrices() []ProductAddAdvancedPricesInner {
+	if o == nil || IsNil(o.AdvancedPrices) {
+		var ret []ProductAddAdvancedPricesInner
+		return ret
+	}
+	return o.AdvancedPrices
+}
+
+// GetAdvancedPricesOk returns a tuple with the AdvancedPrices field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProductUpdate) GetAdvancedPricesOk() ([]ProductAddAdvancedPricesInner, bool) {
+	if o == nil || IsNil(o.AdvancedPrices) {
+		return nil, false
+	}
+	return o.AdvancedPrices, true
+}
+
+// HasAdvancedPrices returns a boolean if a field has been set.
+func (o *ProductUpdate) HasAdvancedPrices() bool {
+	if o != nil && !IsNil(o.AdvancedPrices) {
+		return true
+	}
+
+	return false
+}
+
+// SetAdvancedPrices gets a reference to the given []ProductAddAdvancedPricesInner and assigns it to the AdvancedPrices field.
+func (o *ProductUpdate) SetAdvancedPrices(v []ProductAddAdvancedPricesInner) {
+	o.AdvancedPrices = v
 }
 
 // GetReservePrice returns the ReservePrice field value if set, zero value otherwise.
@@ -3490,6 +3532,134 @@ func (o *ProductUpdate) SetEconomicOperatorId(v string) {
 	o.EconomicOperatorId = &v
 }
 
+// GetGpsrManufacturerType returns the GpsrManufacturerType field value if set, zero value otherwise.
+func (o *ProductUpdate) GetGpsrManufacturerType() string {
+	if o == nil || IsNil(o.GpsrManufacturerType) {
+		var ret string
+		return ret
+	}
+	return *o.GpsrManufacturerType
+}
+
+// GetGpsrManufacturerTypeOk returns a tuple with the GpsrManufacturerType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProductUpdate) GetGpsrManufacturerTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.GpsrManufacturerType) {
+		return nil, false
+	}
+	return o.GpsrManufacturerType, true
+}
+
+// HasGpsrManufacturerType returns a boolean if a field has been set.
+func (o *ProductUpdate) HasGpsrManufacturerType() bool {
+	if o != nil && !IsNil(o.GpsrManufacturerType) {
+		return true
+	}
+
+	return false
+}
+
+// SetGpsrManufacturerType gets a reference to the given string and assigns it to the GpsrManufacturerType field.
+func (o *ProductUpdate) SetGpsrManufacturerType(v string) {
+	o.GpsrManufacturerType = &v
+}
+
+// GetGpsrResponsiblePersonType returns the GpsrResponsiblePersonType field value if set, zero value otherwise.
+func (o *ProductUpdate) GetGpsrResponsiblePersonType() string {
+	if o == nil || IsNil(o.GpsrResponsiblePersonType) {
+		var ret string
+		return ret
+	}
+	return *o.GpsrResponsiblePersonType
+}
+
+// GetGpsrResponsiblePersonTypeOk returns a tuple with the GpsrResponsiblePersonType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProductUpdate) GetGpsrResponsiblePersonTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.GpsrResponsiblePersonType) {
+		return nil, false
+	}
+	return o.GpsrResponsiblePersonType, true
+}
+
+// HasGpsrResponsiblePersonType returns a boolean if a field has been set.
+func (o *ProductUpdate) HasGpsrResponsiblePersonType() bool {
+	if o != nil && !IsNil(o.GpsrResponsiblePersonType) {
+		return true
+	}
+
+	return false
+}
+
+// SetGpsrResponsiblePersonType gets a reference to the given string and assigns it to the GpsrResponsiblePersonType field.
+func (o *ProductUpdate) SetGpsrResponsiblePersonType(v string) {
+	o.GpsrResponsiblePersonType = &v
+}
+
+// GetGpsrSerialNumber returns the GpsrSerialNumber field value if set, zero value otherwise.
+func (o *ProductUpdate) GetGpsrSerialNumber() string {
+	if o == nil || IsNil(o.GpsrSerialNumber) {
+		var ret string
+		return ret
+	}
+	return *o.GpsrSerialNumber
+}
+
+// GetGpsrSerialNumberOk returns a tuple with the GpsrSerialNumber field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProductUpdate) GetGpsrSerialNumberOk() (*string, bool) {
+	if o == nil || IsNil(o.GpsrSerialNumber) {
+		return nil, false
+	}
+	return o.GpsrSerialNumber, true
+}
+
+// HasGpsrSerialNumber returns a boolean if a field has been set.
+func (o *ProductUpdate) HasGpsrSerialNumber() bool {
+	if o != nil && !IsNil(o.GpsrSerialNumber) {
+		return true
+	}
+
+	return false
+}
+
+// SetGpsrSerialNumber gets a reference to the given string and assigns it to the GpsrSerialNumber field.
+func (o *ProductUpdate) SetGpsrSerialNumber(v string) {
+	o.GpsrSerialNumber = &v
+}
+
+// GetGpsrSafetyWarnings returns the GpsrSafetyWarnings field value if set, zero value otherwise.
+func (o *ProductUpdate) GetGpsrSafetyWarnings() string {
+	if o == nil || IsNil(o.GpsrSafetyWarnings) {
+		var ret string
+		return ret
+	}
+	return *o.GpsrSafetyWarnings
+}
+
+// GetGpsrSafetyWarningsOk returns a tuple with the GpsrSafetyWarnings field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProductUpdate) GetGpsrSafetyWarningsOk() (*string, bool) {
+	if o == nil || IsNil(o.GpsrSafetyWarnings) {
+		return nil, false
+	}
+	return o.GpsrSafetyWarnings, true
+}
+
+// HasGpsrSafetyWarnings returns a boolean if a field has been set.
+func (o *ProductUpdate) HasGpsrSafetyWarnings() bool {
+	if o != nil && !IsNil(o.GpsrSafetyWarnings) {
+		return true
+	}
+
+	return false
+}
+
+// SetGpsrSafetyWarnings gets a reference to the given string and assigns it to the GpsrSafetyWarnings field.
+func (o *ProductUpdate) SetGpsrSafetyWarnings(v string) {
+	o.GpsrSafetyWarnings = &v
+}
+
 // GetIdempotencyKey returns the IdempotencyKey field value if set, zero value otherwise.
 func (o *ProductUpdate) GetIdempotencyKey() string {
 	if o == nil || IsNil(o.IdempotencyKey) {
@@ -3579,6 +3749,9 @@ func (o ProductUpdate) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.TierPrices) {
 		toSerialize["tier_prices"] = o.TierPrices
+	}
+	if !IsNil(o.AdvancedPrices) {
+		toSerialize["advanced_prices"] = o.AdvancedPrices
 	}
 	if !IsNil(o.ReservePrice) {
 		toSerialize["reserve_price"] = o.ReservePrice
@@ -3831,6 +4004,18 @@ func (o ProductUpdate) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.EconomicOperatorId) {
 		toSerialize["economic_operator_id"] = o.EconomicOperatorId
+	}
+	if !IsNil(o.GpsrManufacturerType) {
+		toSerialize["gpsr_manufacturer_type"] = o.GpsrManufacturerType
+	}
+	if !IsNil(o.GpsrResponsiblePersonType) {
+		toSerialize["gpsr_responsible_person_type"] = o.GpsrResponsiblePersonType
+	}
+	if !IsNil(o.GpsrSerialNumber) {
+		toSerialize["gpsr_serial_number"] = o.GpsrSerialNumber
+	}
+	if !IsNil(o.GpsrSafetyWarnings) {
+		toSerialize["gpsr_safety_warnings"] = o.GpsrSafetyWarnings
 	}
 	if !IsNil(o.IdempotencyKey) {
 		toSerialize["idempotency_key"] = o.IdempotencyKey

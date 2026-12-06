@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **FixedCostShippingPrice** | Pointer to **float32** | Specifies product&#39;s fixed cost shipping price | [optional] 
 **RetailPrice** | Pointer to **float32** | Defines new product&#39;s retail price | [optional] 
 **TierPrices** | Pointer to [**[]ProductAddTierPricesInner**](ProductAddTierPricesInner.md) | Defines product&#39;s tier prices | [optional] 
+**AdvancedPrices** | Pointer to [**[]ProductAddAdvancedPricesInner**](ProductAddAdvancedPricesInner.md) | Defines product&#39;s advanced prices | [optional] 
 **ReservePrice** | Pointer to **float32** | Defines reserve price value | [optional] 
 **BuyitnowPrice** | Pointer to **float32** | Defines buy it now value | [optional] 
 **Taxable** | Pointer to **bool** | Specifies whether a tax is charged | [optional] 
@@ -104,6 +105,10 @@ Name | Type | Description | Notes
 **ManufacturerIds** | Pointer to **string** | A comma-separated list of manufacturer IDs. Retrieve the IDs from the cart.info method. | [optional] 
 **ResponsiblePersonIds** | Pointer to **string** | A comma-separated list of responsible person IDs. Retrieve the IDs from the cart.info method. | [optional] 
 **EconomicOperatorId** | Pointer to **string** | The ID of the economic operator (the manufacturer, importer or another party responsible for the product in the EU) to link to the offer: the &#x60;id&#x60; field of an item in additional_fields.economic_operators, which the cart.info method returns when called with api_version 1.1 or higher and additional_fields in params. If omitted, the economic operator linked to the offer is not changed. If the passed economic operator does not have the VALID status, it is linked anyway and the response contains a warning. | [optional] 
+**GpsrManufacturerType** | Pointer to **string** | Who the manufacturer of the product is under the EU General Product Safety Regulation (GPSR): &lt;code&gt;seller&lt;/code&gt; - the shop itself, &lt;code&gt;economic_operator&lt;/code&gt; - the economic operator passed in manufacturer_ids. When manufacturer_ids is passed without this parameter, economic_operator is set. | [optional] 
+**GpsrResponsiblePersonType** | Pointer to **string** | Who the EU responsible person for the product is under the EU General Product Safety Regulation (GPSR): &lt;code&gt;seller&lt;/code&gt; - the shop itself, only for a shop with its legal address in the EU, &lt;code&gt;economic_operator&lt;/code&gt; - the economic operator passed in responsible_person_ids. When responsible_person_ids is passed without this parameter, economic_operator is set. | [optional] 
+**GpsrSerialNumber** | Pointer to **string** | The serial number, batch number or lot identifier that traces the product under the EU General Product Safety Regulation (GPSR), up to 255 characters. | [optional] 
+**GpsrSafetyWarnings** | Pointer to **string** | Safety warnings and safety information of the product under the EU General Product Safety Regulation (GPSR), shown to buyers on the product page, up to 102,400 characters. | [optional] 
 **IdempotencyKey** | Pointer to **string** | A unique identifier associated with a specific request. Repeated requests with the same &lt;strong&gt;idempotency_key&lt;/strong&gt; return a cached response without re-executing the business logic. &lt;strong&gt;Please note that the cache lifetime is 15 minutes.&lt;/strong&gt; | [optional] 
 
 ## Methods
@@ -524,6 +529,31 @@ SetTierPrices sets TierPrices field to given value.
 `func (o *ProductUpdate) HasTierPrices() bool`
 
 HasTierPrices returns a boolean if a field has been set.
+
+### GetAdvancedPrices
+
+`func (o *ProductUpdate) GetAdvancedPrices() []ProductAddAdvancedPricesInner`
+
+GetAdvancedPrices returns the AdvancedPrices field if non-nil, zero value otherwise.
+
+### GetAdvancedPricesOk
+
+`func (o *ProductUpdate) GetAdvancedPricesOk() (*[]ProductAddAdvancedPricesInner, bool)`
+
+GetAdvancedPricesOk returns a tuple with the AdvancedPrices field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAdvancedPrices
+
+`func (o *ProductUpdate) SetAdvancedPrices(v []ProductAddAdvancedPricesInner)`
+
+SetAdvancedPrices sets AdvancedPrices field to given value.
+
+### HasAdvancedPrices
+
+`func (o *ProductUpdate) HasAdvancedPrices() bool`
+
+HasAdvancedPrices returns a boolean if a field has been set.
 
 ### GetReservePrice
 
@@ -2624,6 +2654,106 @@ SetEconomicOperatorId sets EconomicOperatorId field to given value.
 `func (o *ProductUpdate) HasEconomicOperatorId() bool`
 
 HasEconomicOperatorId returns a boolean if a field has been set.
+
+### GetGpsrManufacturerType
+
+`func (o *ProductUpdate) GetGpsrManufacturerType() string`
+
+GetGpsrManufacturerType returns the GpsrManufacturerType field if non-nil, zero value otherwise.
+
+### GetGpsrManufacturerTypeOk
+
+`func (o *ProductUpdate) GetGpsrManufacturerTypeOk() (*string, bool)`
+
+GetGpsrManufacturerTypeOk returns a tuple with the GpsrManufacturerType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetGpsrManufacturerType
+
+`func (o *ProductUpdate) SetGpsrManufacturerType(v string)`
+
+SetGpsrManufacturerType sets GpsrManufacturerType field to given value.
+
+### HasGpsrManufacturerType
+
+`func (o *ProductUpdate) HasGpsrManufacturerType() bool`
+
+HasGpsrManufacturerType returns a boolean if a field has been set.
+
+### GetGpsrResponsiblePersonType
+
+`func (o *ProductUpdate) GetGpsrResponsiblePersonType() string`
+
+GetGpsrResponsiblePersonType returns the GpsrResponsiblePersonType field if non-nil, zero value otherwise.
+
+### GetGpsrResponsiblePersonTypeOk
+
+`func (o *ProductUpdate) GetGpsrResponsiblePersonTypeOk() (*string, bool)`
+
+GetGpsrResponsiblePersonTypeOk returns a tuple with the GpsrResponsiblePersonType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetGpsrResponsiblePersonType
+
+`func (o *ProductUpdate) SetGpsrResponsiblePersonType(v string)`
+
+SetGpsrResponsiblePersonType sets GpsrResponsiblePersonType field to given value.
+
+### HasGpsrResponsiblePersonType
+
+`func (o *ProductUpdate) HasGpsrResponsiblePersonType() bool`
+
+HasGpsrResponsiblePersonType returns a boolean if a field has been set.
+
+### GetGpsrSerialNumber
+
+`func (o *ProductUpdate) GetGpsrSerialNumber() string`
+
+GetGpsrSerialNumber returns the GpsrSerialNumber field if non-nil, zero value otherwise.
+
+### GetGpsrSerialNumberOk
+
+`func (o *ProductUpdate) GetGpsrSerialNumberOk() (*string, bool)`
+
+GetGpsrSerialNumberOk returns a tuple with the GpsrSerialNumber field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetGpsrSerialNumber
+
+`func (o *ProductUpdate) SetGpsrSerialNumber(v string)`
+
+SetGpsrSerialNumber sets GpsrSerialNumber field to given value.
+
+### HasGpsrSerialNumber
+
+`func (o *ProductUpdate) HasGpsrSerialNumber() bool`
+
+HasGpsrSerialNumber returns a boolean if a field has been set.
+
+### GetGpsrSafetyWarnings
+
+`func (o *ProductUpdate) GetGpsrSafetyWarnings() string`
+
+GetGpsrSafetyWarnings returns the GpsrSafetyWarnings field if non-nil, zero value otherwise.
+
+### GetGpsrSafetyWarningsOk
+
+`func (o *ProductUpdate) GetGpsrSafetyWarningsOk() (*string, bool)`
+
+GetGpsrSafetyWarningsOk returns a tuple with the GpsrSafetyWarnings field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetGpsrSafetyWarnings
+
+`func (o *ProductUpdate) SetGpsrSafetyWarnings(v string)`
+
+SetGpsrSafetyWarnings sets GpsrSafetyWarnings field to given value.
+
+### HasGpsrSafetyWarnings
+
+`func (o *ProductUpdate) HasGpsrSafetyWarnings() bool`
+
+HasGpsrSafetyWarnings returns a boolean if a field has been set.
 
 ### GetIdempotencyKey
 

@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **SpecialPrice** | Pointer to **float32** |  | [optional] 
 **CostPrice** | Pointer to **float32** |  | [optional] 
 **RetailPrice** | Pointer to **float32** |  | [optional] 
+**OldPrice** | Pointer to **float32** |  | [optional] 
 **AdvancedPrices** | Pointer to [**[]ProductUpdateBatchPayloadInnerAdvancedPricesInner**](ProductUpdateBatchPayloadInnerAdvancedPricesInner.md) | If an empty array is passed, all entries will be deleted when the &#39;nested_items_update_behaviour&#39; parameter is set to &#39;replace&#39;. | [optional] 
 **Quantity** | Pointer to **float32** |  | [optional] 
 **ReserveQuantity** | Pointer to **float32** |  | [optional] 
@@ -436,6 +437,31 @@ SetRetailPrice sets RetailPrice field to given value.
 `func (o *ProductVariantUpdateBatchPayloadInner) HasRetailPrice() bool`
 
 HasRetailPrice returns a boolean if a field has been set.
+
+### GetOldPrice
+
+`func (o *ProductVariantUpdateBatchPayloadInner) GetOldPrice() float32`
+
+GetOldPrice returns the OldPrice field if non-nil, zero value otherwise.
+
+### GetOldPriceOk
+
+`func (o *ProductVariantUpdateBatchPayloadInner) GetOldPriceOk() (*float32, bool)`
+
+GetOldPriceOk returns a tuple with the OldPrice field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOldPrice
+
+`func (o *ProductVariantUpdateBatchPayloadInner) SetOldPrice(v float32)`
+
+SetOldPrice sets OldPrice field to given value.
+
+### HasOldPrice
+
+`func (o *ProductVariantUpdateBatchPayloadInner) HasOldPrice() bool`
+
+HasOldPrice returns a boolean if a field has been set.
 
 ### GetAdvancedPrices
 

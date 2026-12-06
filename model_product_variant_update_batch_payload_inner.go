@@ -37,6 +37,7 @@ type ProductVariantUpdateBatchPayloadInner struct {
 	SpecialPrice *float32 `json:"special_price,omitempty"`
 	CostPrice *float32 `json:"cost_price,omitempty"`
 	RetailPrice *float32 `json:"retail_price,omitempty"`
+	OldPrice *float32 `json:"old_price,omitempty"`
 	// If an empty array is passed, all entries will be deleted when the 'nested_items_update_behaviour' parameter is set to 'replace'.
 	AdvancedPrices []ProductUpdateBatchPayloadInnerAdvancedPricesInner `json:"advanced_prices,omitempty"`
 	Quantity *float32 `json:"quantity,omitempty"`
@@ -561,6 +562,38 @@ func (o *ProductVariantUpdateBatchPayloadInner) HasRetailPrice() bool {
 // SetRetailPrice gets a reference to the given float32 and assigns it to the RetailPrice field.
 func (o *ProductVariantUpdateBatchPayloadInner) SetRetailPrice(v float32) {
 	o.RetailPrice = &v
+}
+
+// GetOldPrice returns the OldPrice field value if set, zero value otherwise.
+func (o *ProductVariantUpdateBatchPayloadInner) GetOldPrice() float32 {
+	if o == nil || IsNil(o.OldPrice) {
+		var ret float32
+		return ret
+	}
+	return *o.OldPrice
+}
+
+// GetOldPriceOk returns a tuple with the OldPrice field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProductVariantUpdateBatchPayloadInner) GetOldPriceOk() (*float32, bool) {
+	if o == nil || IsNil(o.OldPrice) {
+		return nil, false
+	}
+	return o.OldPrice, true
+}
+
+// HasOldPrice returns a boolean if a field has been set.
+func (o *ProductVariantUpdateBatchPayloadInner) HasOldPrice() bool {
+	if o != nil && !IsNil(o.OldPrice) {
+		return true
+	}
+
+	return false
+}
+
+// SetOldPrice gets a reference to the given float32 and assigns it to the OldPrice field.
+func (o *ProductVariantUpdateBatchPayloadInner) SetOldPrice(v float32) {
+	o.OldPrice = &v
 }
 
 // GetAdvancedPrices returns the AdvancedPrices field value if set, zero value otherwise.
@@ -1669,6 +1702,9 @@ func (o ProductVariantUpdateBatchPayloadInner) ToMap() (map[string]interface{}, 
 	}
 	if !IsNil(o.RetailPrice) {
 		toSerialize["retail_price"] = o.RetailPrice
+	}
+	if !IsNil(o.OldPrice) {
+		toSerialize["old_price"] = o.OldPrice
 	}
 	if !IsNil(o.AdvancedPrices) {
 		toSerialize["advanced_prices"] = o.AdvancedPrices

@@ -66,6 +66,8 @@ type ProductVariantAdd struct {
 	SpriceExpire *string `json:"sprice_expire,omitempty"`
 	// Defines product's tier prices
 	TierPrices []ProductAddTierPricesInner `json:"tier_prices,omitempty"`
+	// Defines product's advanced prices
+	AdvancedPrices []ProductAddAdvancedPricesInner `json:"advanced_prices,omitempty"`
 	// Unit for the price per unit. Must be in allowed list
 	MeasureUnit *string `json:"measure_unit,omitempty"`
 	// Defines new product's unit price
@@ -82,6 +84,10 @@ type ProductVariantAdd struct {
 	BackorderStatus *string `json:"backorder_status,omitempty"`
 	// Defines inventory tracking for product variant
 	ManageStock *bool `json:"manage_stock,omitempty"`
+	// The minimum quantity an order must contain, to be eligible to purchase this product.
+	MinOrderQuantity *float32 `json:"min_order_quantity,omitempty"`
+	// The maximum quantity an order can contain when purchasing the product.
+	MaxOrderQuantity *float32 `json:"max_order_quantity,omitempty"`
 	// Specify the quantity threshold below which the product is considered low in stock
 	LowStockThreshold *float32 `json:"low_stock_threshold,omitempty"`
 	// Weight
@@ -892,6 +898,38 @@ func (o *ProductVariantAdd) SetTierPrices(v []ProductAddTierPricesInner) {
 	o.TierPrices = v
 }
 
+// GetAdvancedPrices returns the AdvancedPrices field value if set, zero value otherwise.
+func (o *ProductVariantAdd) GetAdvancedPrices() []ProductAddAdvancedPricesInner {
+	if o == nil || IsNil(o.AdvancedPrices) {
+		var ret []ProductAddAdvancedPricesInner
+		return ret
+	}
+	return o.AdvancedPrices
+}
+
+// GetAdvancedPricesOk returns a tuple with the AdvancedPrices field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProductVariantAdd) GetAdvancedPricesOk() ([]ProductAddAdvancedPricesInner, bool) {
+	if o == nil || IsNil(o.AdvancedPrices) {
+		return nil, false
+	}
+	return o.AdvancedPrices, true
+}
+
+// HasAdvancedPrices returns a boolean if a field has been set.
+func (o *ProductVariantAdd) HasAdvancedPrices() bool {
+	if o != nil && !IsNil(o.AdvancedPrices) {
+		return true
+	}
+
+	return false
+}
+
+// SetAdvancedPrices gets a reference to the given []ProductAddAdvancedPricesInner and assigns it to the AdvancedPrices field.
+func (o *ProductVariantAdd) SetAdvancedPrices(v []ProductAddAdvancedPricesInner) {
+	o.AdvancedPrices = v
+}
+
 // GetMeasureUnit returns the MeasureUnit field value if set, zero value otherwise.
 func (o *ProductVariantAdd) GetMeasureUnit() string {
 	if o == nil || IsNil(o.MeasureUnit) {
@@ -1146,6 +1184,70 @@ func (o *ProductVariantAdd) HasManageStock() bool {
 // SetManageStock gets a reference to the given bool and assigns it to the ManageStock field.
 func (o *ProductVariantAdd) SetManageStock(v bool) {
 	o.ManageStock = &v
+}
+
+// GetMinOrderQuantity returns the MinOrderQuantity field value if set, zero value otherwise.
+func (o *ProductVariantAdd) GetMinOrderQuantity() float32 {
+	if o == nil || IsNil(o.MinOrderQuantity) {
+		var ret float32
+		return ret
+	}
+	return *o.MinOrderQuantity
+}
+
+// GetMinOrderQuantityOk returns a tuple with the MinOrderQuantity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProductVariantAdd) GetMinOrderQuantityOk() (*float32, bool) {
+	if o == nil || IsNil(o.MinOrderQuantity) {
+		return nil, false
+	}
+	return o.MinOrderQuantity, true
+}
+
+// HasMinOrderQuantity returns a boolean if a field has been set.
+func (o *ProductVariantAdd) HasMinOrderQuantity() bool {
+	if o != nil && !IsNil(o.MinOrderQuantity) {
+		return true
+	}
+
+	return false
+}
+
+// SetMinOrderQuantity gets a reference to the given float32 and assigns it to the MinOrderQuantity field.
+func (o *ProductVariantAdd) SetMinOrderQuantity(v float32) {
+	o.MinOrderQuantity = &v
+}
+
+// GetMaxOrderQuantity returns the MaxOrderQuantity field value if set, zero value otherwise.
+func (o *ProductVariantAdd) GetMaxOrderQuantity() float32 {
+	if o == nil || IsNil(o.MaxOrderQuantity) {
+		var ret float32
+		return ret
+	}
+	return *o.MaxOrderQuantity
+}
+
+// GetMaxOrderQuantityOk returns a tuple with the MaxOrderQuantity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProductVariantAdd) GetMaxOrderQuantityOk() (*float32, bool) {
+	if o == nil || IsNil(o.MaxOrderQuantity) {
+		return nil, false
+	}
+	return o.MaxOrderQuantity, true
+}
+
+// HasMaxOrderQuantity returns a boolean if a field has been set.
+func (o *ProductVariantAdd) HasMaxOrderQuantity() bool {
+	if o != nil && !IsNil(o.MaxOrderQuantity) {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxOrderQuantity gets a reference to the given float32 and assigns it to the MaxOrderQuantity field.
+func (o *ProductVariantAdd) SetMaxOrderQuantity(v float32) {
+	o.MaxOrderQuantity = &v
 }
 
 // GetLowStockThreshold returns the LowStockThreshold field value if set, zero value otherwise.
@@ -2182,6 +2284,9 @@ func (o ProductVariantAdd) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.TierPrices) {
 		toSerialize["tier_prices"] = o.TierPrices
 	}
+	if !IsNil(o.AdvancedPrices) {
+		toSerialize["advanced_prices"] = o.AdvancedPrices
+	}
 	if !IsNil(o.MeasureUnit) {
 		toSerialize["measure_unit"] = o.MeasureUnit
 	}
@@ -2205,6 +2310,12 @@ func (o ProductVariantAdd) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ManageStock) {
 		toSerialize["manage_stock"] = o.ManageStock
+	}
+	if !IsNil(o.MinOrderQuantity) {
+		toSerialize["min_order_quantity"] = o.MinOrderQuantity
+	}
+	if !IsNil(o.MaxOrderQuantity) {
+		toSerialize["max_order_quantity"] = o.MaxOrderQuantity
 	}
 	if !IsNil(o.LowStockThreshold) {
 		toSerialize["low_stock_threshold"] = o.LowStockThreshold
