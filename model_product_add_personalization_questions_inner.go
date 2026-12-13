@@ -23,7 +23,7 @@ var _ MappedNullable = &ProductAddPersonalizationQuestionsInner{}
 // ProductAddPersonalizationQuestionsInner struct for ProductAddPersonalizationQuestionsInner
 type ProductAddPersonalizationQuestionsInner struct {
 	QuestionText string `json:"question_text"`
-	Instructions *string `json:"instructions,omitempty"`
+	Instructions NullableString `json:"instructions,omitempty"`
 	QuestionType string `json:"question_type"`
 	Required bool `json:"required"`
 	MaxAllowedCharacters NullableInt32 `json:"max_allowed_characters,omitempty"`
@@ -77,36 +77,46 @@ func (o *ProductAddPersonalizationQuestionsInner) SetQuestionText(v string) {
 	o.QuestionText = v
 }
 
-// GetInstructions returns the Instructions field value if set, zero value otherwise.
+// GetInstructions returns the Instructions field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ProductAddPersonalizationQuestionsInner) GetInstructions() string {
-	if o == nil || IsNil(o.Instructions) {
+	if o == nil || IsNil(o.Instructions.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Instructions
+	return *o.Instructions.Get()
 }
 
 // GetInstructionsOk returns a tuple with the Instructions field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ProductAddPersonalizationQuestionsInner) GetInstructionsOk() (*string, bool) {
-	if o == nil || IsNil(o.Instructions) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Instructions, true
+	return o.Instructions.Get(), o.Instructions.IsSet()
 }
 
 // HasInstructions returns a boolean if a field has been set.
 func (o *ProductAddPersonalizationQuestionsInner) HasInstructions() bool {
-	if o != nil && !IsNil(o.Instructions) {
+	if o != nil && o.Instructions.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetInstructions gets a reference to the given string and assigns it to the Instructions field.
+// SetInstructions gets a reference to the given NullableString and assigns it to the Instructions field.
 func (o *ProductAddPersonalizationQuestionsInner) SetInstructions(v string) {
-	o.Instructions = &v
+	o.Instructions.Set(&v)
+}
+// SetInstructionsNil sets the value for Instructions to be an explicit nil
+func (o *ProductAddPersonalizationQuestionsInner) SetInstructionsNil() {
+	o.Instructions.Set(nil)
+}
+
+// UnsetInstructions ensures that no value is present for Instructions, not even an explicit nil
+func (o *ProductAddPersonalizationQuestionsInner) UnsetInstructions() {
+	o.Instructions.Unset()
 }
 
 // GetQuestionType returns the QuestionType field value
@@ -285,8 +295,8 @@ func (o ProductAddPersonalizationQuestionsInner) MarshalJSON() ([]byte, error) {
 func (o ProductAddPersonalizationQuestionsInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["question_text"] = o.QuestionText
-	if !IsNil(o.Instructions) {
-		toSerialize["instructions"] = o.Instructions
+	if o.Instructions.IsSet() {
+		toSerialize["instructions"] = o.Instructions.Get()
 	}
 	toSerialize["question_type"] = o.QuestionType
 	toSerialize["required"] = o.Required

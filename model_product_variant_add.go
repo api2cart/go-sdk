@@ -56,7 +56,7 @@ type ProductVariantAdd struct {
 	OldPrice *float32 `json:"old_price,omitempty"`
 	// Defines new product's cost price
 	CostPrice *float32 `json:"cost_price,omitempty"`
-	// Specifies variant's model that has to be added
+	// Defines new product's variant special price
 	SpecialPrice *float32 `json:"special_price,omitempty"`
 	// Defines the date of special price creation
 	SpriceCreate *string `json:"sprice_create,omitempty"`

@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **Price** | Pointer to **float32** | Defines new product&#39;s variant price | [optional] 
 **OldPrice** | Pointer to **float32** | Defines product&#39;s old price | [optional] 
 **CostPrice** | Pointer to **float32** | Defines new product&#39;s cost price | [optional] 
-**SpecialPrice** | Pointer to **float32** | Specifies variant&#39;s model that has to be added | [optional] 
+**SpecialPrice** | Pointer to **float32** | Defines new product&#39;s variant special price | [optional] 
 **SpriceCreate** | Pointer to **string** | Defines the date of special price creation | [optional] 
 **SpriceModified** | Pointer to **string** | Defines the date of special price modification | [optional] 
 **SpriceExpire** | Pointer to **string** | Defines the term of special price offer duration | [optional] 

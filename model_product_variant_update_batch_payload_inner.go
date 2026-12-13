@@ -60,6 +60,8 @@ type ProductVariantUpdateBatchPayloadInner struct {
 	IsVirtual *bool `json:"is_virtual,omitempty"`
 	Downloadable *bool `json:"downloadable,omitempty"`
 	ManageStock *bool `json:"manage_stock,omitempty"`
+	MinOrderQuantity *int32 `json:"min_order_quantity,omitempty"`
+	MaxOrderQuantity *int32 `json:"max_order_quantity,omitempty"`
 	IsFreeShipping *bool `json:"is_free_shipping,omitempty"`
 	SeoUrl *string `json:"seo_url,omitempty"`
 	MetaTitle *string `json:"meta_title,omitempty"`
@@ -1268,6 +1270,70 @@ func (o *ProductVariantUpdateBatchPayloadInner) SetManageStock(v bool) {
 	o.ManageStock = &v
 }
 
+// GetMinOrderQuantity returns the MinOrderQuantity field value if set, zero value otherwise.
+func (o *ProductVariantUpdateBatchPayloadInner) GetMinOrderQuantity() int32 {
+	if o == nil || IsNil(o.MinOrderQuantity) {
+		var ret int32
+		return ret
+	}
+	return *o.MinOrderQuantity
+}
+
+// GetMinOrderQuantityOk returns a tuple with the MinOrderQuantity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProductVariantUpdateBatchPayloadInner) GetMinOrderQuantityOk() (*int32, bool) {
+	if o == nil || IsNil(o.MinOrderQuantity) {
+		return nil, false
+	}
+	return o.MinOrderQuantity, true
+}
+
+// HasMinOrderQuantity returns a boolean if a field has been set.
+func (o *ProductVariantUpdateBatchPayloadInner) HasMinOrderQuantity() bool {
+	if o != nil && !IsNil(o.MinOrderQuantity) {
+		return true
+	}
+
+	return false
+}
+
+// SetMinOrderQuantity gets a reference to the given int32 and assigns it to the MinOrderQuantity field.
+func (o *ProductVariantUpdateBatchPayloadInner) SetMinOrderQuantity(v int32) {
+	o.MinOrderQuantity = &v
+}
+
+// GetMaxOrderQuantity returns the MaxOrderQuantity field value if set, zero value otherwise.
+func (o *ProductVariantUpdateBatchPayloadInner) GetMaxOrderQuantity() int32 {
+	if o == nil || IsNil(o.MaxOrderQuantity) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxOrderQuantity
+}
+
+// GetMaxOrderQuantityOk returns a tuple with the MaxOrderQuantity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProductVariantUpdateBatchPayloadInner) GetMaxOrderQuantityOk() (*int32, bool) {
+	if o == nil || IsNil(o.MaxOrderQuantity) {
+		return nil, false
+	}
+	return o.MaxOrderQuantity, true
+}
+
+// HasMaxOrderQuantity returns a boolean if a field has been set.
+func (o *ProductVariantUpdateBatchPayloadInner) HasMaxOrderQuantity() bool {
+	if o != nil && !IsNil(o.MaxOrderQuantity) {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxOrderQuantity gets a reference to the given int32 and assigns it to the MaxOrderQuantity field.
+func (o *ProductVariantUpdateBatchPayloadInner) SetMaxOrderQuantity(v int32) {
+	o.MaxOrderQuantity = &v
+}
+
 // GetIsFreeShipping returns the IsFreeShipping field value if set, zero value otherwise.
 func (o *ProductVariantUpdateBatchPayloadInner) GetIsFreeShipping() bool {
 	if o == nil || IsNil(o.IsFreeShipping) {
@@ -1768,6 +1834,12 @@ func (o ProductVariantUpdateBatchPayloadInner) ToMap() (map[string]interface{}, 
 	}
 	if !IsNil(o.ManageStock) {
 		toSerialize["manage_stock"] = o.ManageStock
+	}
+	if !IsNil(o.MinOrderQuantity) {
+		toSerialize["min_order_quantity"] = o.MinOrderQuantity
+	}
+	if !IsNil(o.MaxOrderQuantity) {
+		toSerialize["max_order_quantity"] = o.MaxOrderQuantity
 	}
 	if !IsNil(o.IsFreeShipping) {
 		toSerialize["is_free_shipping"] = o.IsFreeShipping

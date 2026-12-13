@@ -76,6 +76,10 @@ type ProductVariantUpdate struct {
 	IncreaseQuantity *float32 `json:"increase_quantity,omitempty"`
 	// Defines the decrement changes in product quantity. Effective only when manage_stock is true.
 	ReduceQuantity *float32 `json:"reduce_quantity,omitempty"`
+	// The minimum quantity an order must contain, to be eligible to purchase this product.
+	MinOrderQuantity *float32 `json:"min_order_quantity,omitempty"`
+	// The maximum quantity an order can contain when purchasing the product.
+	MaxOrderQuantity *float32 `json:"max_order_quantity,omitempty"`
 	// Indicates whether prices include tax.
 	PricesIncTax *bool `json:"prices_inc_tax,omitempty"`
 	// Defines new product's variant price
@@ -1091,6 +1095,70 @@ func (o *ProductVariantUpdate) HasReduceQuantity() bool {
 // SetReduceQuantity gets a reference to the given float32 and assigns it to the ReduceQuantity field.
 func (o *ProductVariantUpdate) SetReduceQuantity(v float32) {
 	o.ReduceQuantity = &v
+}
+
+// GetMinOrderQuantity returns the MinOrderQuantity field value if set, zero value otherwise.
+func (o *ProductVariantUpdate) GetMinOrderQuantity() float32 {
+	if o == nil || IsNil(o.MinOrderQuantity) {
+		var ret float32
+		return ret
+	}
+	return *o.MinOrderQuantity
+}
+
+// GetMinOrderQuantityOk returns a tuple with the MinOrderQuantity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProductVariantUpdate) GetMinOrderQuantityOk() (*float32, bool) {
+	if o == nil || IsNil(o.MinOrderQuantity) {
+		return nil, false
+	}
+	return o.MinOrderQuantity, true
+}
+
+// HasMinOrderQuantity returns a boolean if a field has been set.
+func (o *ProductVariantUpdate) HasMinOrderQuantity() bool {
+	if o != nil && !IsNil(o.MinOrderQuantity) {
+		return true
+	}
+
+	return false
+}
+
+// SetMinOrderQuantity gets a reference to the given float32 and assigns it to the MinOrderQuantity field.
+func (o *ProductVariantUpdate) SetMinOrderQuantity(v float32) {
+	o.MinOrderQuantity = &v
+}
+
+// GetMaxOrderQuantity returns the MaxOrderQuantity field value if set, zero value otherwise.
+func (o *ProductVariantUpdate) GetMaxOrderQuantity() float32 {
+	if o == nil || IsNil(o.MaxOrderQuantity) {
+		var ret float32
+		return ret
+	}
+	return *o.MaxOrderQuantity
+}
+
+// GetMaxOrderQuantityOk returns a tuple with the MaxOrderQuantity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProductVariantUpdate) GetMaxOrderQuantityOk() (*float32, bool) {
+	if o == nil || IsNil(o.MaxOrderQuantity) {
+		return nil, false
+	}
+	return o.MaxOrderQuantity, true
+}
+
+// HasMaxOrderQuantity returns a boolean if a field has been set.
+func (o *ProductVariantUpdate) HasMaxOrderQuantity() bool {
+	if o != nil && !IsNil(o.MaxOrderQuantity) {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxOrderQuantity gets a reference to the given float32 and assigns it to the MaxOrderQuantity field.
+func (o *ProductVariantUpdate) SetMaxOrderQuantity(v float32) {
+	o.MaxOrderQuantity = &v
 }
 
 // GetPricesIncTax returns the PricesIncTax field value if set, zero value otherwise.
@@ -2242,6 +2310,12 @@ func (o ProductVariantUpdate) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ReduceQuantity) {
 		toSerialize["reduce_quantity"] = o.ReduceQuantity
+	}
+	if !IsNil(o.MinOrderQuantity) {
+		toSerialize["min_order_quantity"] = o.MinOrderQuantity
+	}
+	if !IsNil(o.MaxOrderQuantity) {
+		toSerialize["max_order_quantity"] = o.MaxOrderQuantity
 	}
 	if !IsNil(o.PricesIncTax) {
 		toSerialize["prices_inc_tax"] = o.PricesIncTax

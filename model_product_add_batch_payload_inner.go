@@ -46,6 +46,8 @@ type ProductAddBatchPayloadInner struct {
 	BestOffer *float32 `json:"best_offer,omitempty"`
 	Quantity *float32 `json:"quantity,omitempty"`
 	ManageStock *bool `json:"manage_stock,omitempty"`
+	MinOrderQuantity *int32 `json:"min_order_quantity,omitempty"`
+	MaxOrderQuantity *int32 `json:"max_order_quantity,omitempty"`
 	ProductType *string `json:"product_type,omitempty"`
 	MarketplaceItemProperties map[string]interface{} `json:"marketplace_item_properties,omitempty"`
 	Specifics map[string]interface{} `json:"specifics,omitempty"`
@@ -943,6 +945,70 @@ func (o *ProductAddBatchPayloadInner) HasManageStock() bool {
 // SetManageStock gets a reference to the given bool and assigns it to the ManageStock field.
 func (o *ProductAddBatchPayloadInner) SetManageStock(v bool) {
 	o.ManageStock = &v
+}
+
+// GetMinOrderQuantity returns the MinOrderQuantity field value if set, zero value otherwise.
+func (o *ProductAddBatchPayloadInner) GetMinOrderQuantity() int32 {
+	if o == nil || IsNil(o.MinOrderQuantity) {
+		var ret int32
+		return ret
+	}
+	return *o.MinOrderQuantity
+}
+
+// GetMinOrderQuantityOk returns a tuple with the MinOrderQuantity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProductAddBatchPayloadInner) GetMinOrderQuantityOk() (*int32, bool) {
+	if o == nil || IsNil(o.MinOrderQuantity) {
+		return nil, false
+	}
+	return o.MinOrderQuantity, true
+}
+
+// HasMinOrderQuantity returns a boolean if a field has been set.
+func (o *ProductAddBatchPayloadInner) HasMinOrderQuantity() bool {
+	if o != nil && !IsNil(o.MinOrderQuantity) {
+		return true
+	}
+
+	return false
+}
+
+// SetMinOrderQuantity gets a reference to the given int32 and assigns it to the MinOrderQuantity field.
+func (o *ProductAddBatchPayloadInner) SetMinOrderQuantity(v int32) {
+	o.MinOrderQuantity = &v
+}
+
+// GetMaxOrderQuantity returns the MaxOrderQuantity field value if set, zero value otherwise.
+func (o *ProductAddBatchPayloadInner) GetMaxOrderQuantity() int32 {
+	if o == nil || IsNil(o.MaxOrderQuantity) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxOrderQuantity
+}
+
+// GetMaxOrderQuantityOk returns a tuple with the MaxOrderQuantity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProductAddBatchPayloadInner) GetMaxOrderQuantityOk() (*int32, bool) {
+	if o == nil || IsNil(o.MaxOrderQuantity) {
+		return nil, false
+	}
+	return o.MaxOrderQuantity, true
+}
+
+// HasMaxOrderQuantity returns a boolean if a field has been set.
+func (o *ProductAddBatchPayloadInner) HasMaxOrderQuantity() bool {
+	if o != nil && !IsNil(o.MaxOrderQuantity) {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxOrderQuantity gets a reference to the given int32 and assigns it to the MaxOrderQuantity field.
+func (o *ProductAddBatchPayloadInner) SetMaxOrderQuantity(v int32) {
+	o.MaxOrderQuantity = &v
 }
 
 // GetProductType returns the ProductType field value if set, zero value otherwise.
@@ -2568,6 +2634,12 @@ func (o ProductAddBatchPayloadInner) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ManageStock) {
 		toSerialize["manage_stock"] = o.ManageStock
+	}
+	if !IsNil(o.MinOrderQuantity) {
+		toSerialize["min_order_quantity"] = o.MinOrderQuantity
+	}
+	if !IsNil(o.MaxOrderQuantity) {
+		toSerialize["max_order_quantity"] = o.MaxOrderQuantity
 	}
 	if !IsNil(o.ProductType) {
 		toSerialize["product_type"] = o.ProductType

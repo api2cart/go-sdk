@@ -32,6 +32,8 @@ Name | Type | Description | Notes
 **Quantity** | Pointer to **float32** | Defines new products&#39; variants quantity. Effective only when manage_stock is true — otherwise the value is ignored. To enable stock tracking and set a quantity in one call, pass manage_stock&#x3D;true together with quantity. | [optional] 
 **IncreaseQuantity** | Pointer to **float32** | Defines the incremental changes in product quantity. Effective only when manage_stock is true — otherwise the value is ignored. | [optional] [default to 0]
 **ReduceQuantity** | Pointer to **float32** | Defines the decrement changes in product quantity. Effective only when manage_stock is true. | [optional] [default to 0]
+**MinOrderQuantity** | Pointer to **float32** | The minimum quantity an order must contain, to be eligible to purchase this product. | [optional] 
+**MaxOrderQuantity** | Pointer to **float32** | The maximum quantity an order can contain when purchasing the product. | [optional] 
 **PricesIncTax** | Pointer to **bool** | Indicates whether prices include tax. | [optional] [default to false]
 **Price** | Pointer to **float32** | Defines new product&#39;s variant price | [optional] 
 **SpecialPrice** | Pointer to **float32** | Defines new product&#39;s variant special price | [optional] 
@@ -784,6 +786,56 @@ SetReduceQuantity sets ReduceQuantity field to given value.
 `func (o *ProductVariantUpdate) HasReduceQuantity() bool`
 
 HasReduceQuantity returns a boolean if a field has been set.
+
+### GetMinOrderQuantity
+
+`func (o *ProductVariantUpdate) GetMinOrderQuantity() float32`
+
+GetMinOrderQuantity returns the MinOrderQuantity field if non-nil, zero value otherwise.
+
+### GetMinOrderQuantityOk
+
+`func (o *ProductVariantUpdate) GetMinOrderQuantityOk() (*float32, bool)`
+
+GetMinOrderQuantityOk returns a tuple with the MinOrderQuantity field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMinOrderQuantity
+
+`func (o *ProductVariantUpdate) SetMinOrderQuantity(v float32)`
+
+SetMinOrderQuantity sets MinOrderQuantity field to given value.
+
+### HasMinOrderQuantity
+
+`func (o *ProductVariantUpdate) HasMinOrderQuantity() bool`
+
+HasMinOrderQuantity returns a boolean if a field has been set.
+
+### GetMaxOrderQuantity
+
+`func (o *ProductVariantUpdate) GetMaxOrderQuantity() float32`
+
+GetMaxOrderQuantity returns the MaxOrderQuantity field if non-nil, zero value otherwise.
+
+### GetMaxOrderQuantityOk
+
+`func (o *ProductVariantUpdate) GetMaxOrderQuantityOk() (*float32, bool)`
+
+GetMaxOrderQuantityOk returns a tuple with the MaxOrderQuantity field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMaxOrderQuantity
+
+`func (o *ProductVariantUpdate) SetMaxOrderQuantity(v float32)`
+
+SetMaxOrderQuantity sets MaxOrderQuantity field to given value.
+
+### HasMaxOrderQuantity
+
+`func (o *ProductVariantUpdate) HasMaxOrderQuantity() bool`
+
+HasMaxOrderQuantity returns a boolean if a field has been set.
 
 ### GetPricesIncTax
 

@@ -41,6 +41,8 @@ Name | Type | Description | Notes
 **IsVirtual** | Pointer to **bool** |  | [optional] 
 **Downloadable** | Pointer to **bool** |  | [optional] 
 **ManageStock** | Pointer to **bool** |  | [optional] 
+**MinOrderQuantity** | Pointer to **int32** |  | [optional] 
+**MaxOrderQuantity** | Pointer to **int32** |  | [optional] 
 **IsFreeShipping** | Pointer to **bool** |  | [optional] 
 **SeoUrl** | Pointer to **string** |  | [optional] 
 **MetaTitle** | Pointer to **string** |  | [optional] 
@@ -987,6 +989,56 @@ SetManageStock sets ManageStock field to given value.
 `func (o *ProductVariantUpdateBatchPayloadInner) HasManageStock() bool`
 
 HasManageStock returns a boolean if a field has been set.
+
+### GetMinOrderQuantity
+
+`func (o *ProductVariantUpdateBatchPayloadInner) GetMinOrderQuantity() int32`
+
+GetMinOrderQuantity returns the MinOrderQuantity field if non-nil, zero value otherwise.
+
+### GetMinOrderQuantityOk
+
+`func (o *ProductVariantUpdateBatchPayloadInner) GetMinOrderQuantityOk() (*int32, bool)`
+
+GetMinOrderQuantityOk returns a tuple with the MinOrderQuantity field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMinOrderQuantity
+
+`func (o *ProductVariantUpdateBatchPayloadInner) SetMinOrderQuantity(v int32)`
+
+SetMinOrderQuantity sets MinOrderQuantity field to given value.
+
+### HasMinOrderQuantity
+
+`func (o *ProductVariantUpdateBatchPayloadInner) HasMinOrderQuantity() bool`
+
+HasMinOrderQuantity returns a boolean if a field has been set.
+
+### GetMaxOrderQuantity
+
+`func (o *ProductVariantUpdateBatchPayloadInner) GetMaxOrderQuantity() int32`
+
+GetMaxOrderQuantity returns the MaxOrderQuantity field if non-nil, zero value otherwise.
+
+### GetMaxOrderQuantityOk
+
+`func (o *ProductVariantUpdateBatchPayloadInner) GetMaxOrderQuantityOk() (*int32, bool)`
+
+GetMaxOrderQuantityOk returns a tuple with the MaxOrderQuantity field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMaxOrderQuantity
+
+`func (o *ProductVariantUpdateBatchPayloadInner) SetMaxOrderQuantity(v int32)`
+
+SetMaxOrderQuantity sets MaxOrderQuantity field to given value.
+
+### HasMaxOrderQuantity
+
+`func (o *ProductVariantUpdateBatchPayloadInner) HasMaxOrderQuantity() bool`
+
+HasMaxOrderQuantity returns a boolean if a field has been set.
 
 ### GetIsFreeShipping
 

@@ -38,7 +38,7 @@ type ProductUpdate struct {
 	Price *float32 `json:"price,omitempty"`
 	// Defines product's old price
 	OldPrice *float32 `json:"old_price,omitempty"`
-	// Defines new product's special price
+	// Defines new product's special price.<br/>On Squarespace, 0 sets a sale price of 0 on a product that is on sale and is skipped with a warning on a product that is not on sale; null removes the special price
 	SpecialPrice *float32 `json:"special_price,omitempty"`
 	// Defines the date of special price creation
 	SpriceCreate *string `json:"sprice_create,omitempty"`
@@ -206,8 +206,7 @@ type ProductUpdate struct {
 	Specifics []ProductAddSpecificsInner `json:"specifics,omitempty"`
 	// Add Shop Section Id
 	ShopSectionId *int32 `json:"shop_section_id,omitempty"`
-	PersonalizationDetails *ProductAddPersonalizationDetails `json:"personalization_details,omitempty"`
-	// Defines personalization questions for the listing as an array of question objects. Each question object supports the following fields: question_id (integer, nullable), question_text (string, 1-45 chars), instructions (string, nullable), question_type (string), required (boolean), max_allowed_characters (integer, nullable), max_allowed_files (integer, nullable), options (array, nullable). Cannot be used together with <strong>personalization_details</strong>.
+	// Defines personalization questions for the listing as an array of question objects. Each question object supports the following fields: question_id (integer, nullable), question_text (string, 1-45 chars), instructions (string, 1-120 chars, nullable), question_type (string), required (boolean), max_allowed_characters (integer, nullable), max_allowed_files (integer, nullable), options (array, nullable), add_on_price (number, nullable). add_on_price is the price the buyer pays for the answer, in the shop currency, within the limits Etsy sets for it; Etsy accepts it on optional text_input questions only and rounds it to the decimal places of the shop currency. question_id is the ID of a question the listing has: Etsy changes it when the question changes. product.add does not use question_id and returns an error when it is not a positive integer. In product.update a question without question_id, or with a question_id the listing no longer has, is matched with the question of the listing that has the same question_text and question_type, when the listing and the request each have only one such question, and otherwise with a question of the listing that has the same values in all the fields but question_id and add_on_price; a matched question passed without add_on_price keeps its price, and add_on_price null removes the price. An empty array in product.update turns off the personalization of the listing.
 	PersonalizationQuestions []ProductAddPersonalizationQuestionsInner `json:"personalization_questions,omitempty"`
 	// External product link
 	ExternalProductLink *string `json:"external_product_link,omitempty"`
@@ -3308,38 +3307,6 @@ func (o *ProductUpdate) SetShopSectionId(v int32) {
 	o.ShopSectionId = &v
 }
 
-// GetPersonalizationDetails returns the PersonalizationDetails field value if set, zero value otherwise.
-func (o *ProductUpdate) GetPersonalizationDetails() ProductAddPersonalizationDetails {
-	if o == nil || IsNil(o.PersonalizationDetails) {
-		var ret ProductAddPersonalizationDetails
-		return ret
-	}
-	return *o.PersonalizationDetails
-}
-
-// GetPersonalizationDetailsOk returns a tuple with the PersonalizationDetails field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ProductUpdate) GetPersonalizationDetailsOk() (*ProductAddPersonalizationDetails, bool) {
-	if o == nil || IsNil(o.PersonalizationDetails) {
-		return nil, false
-	}
-	return o.PersonalizationDetails, true
-}
-
-// HasPersonalizationDetails returns a boolean if a field has been set.
-func (o *ProductUpdate) HasPersonalizationDetails() bool {
-	if o != nil && !IsNil(o.PersonalizationDetails) {
-		return true
-	}
-
-	return false
-}
-
-// SetPersonalizationDetails gets a reference to the given ProductAddPersonalizationDetails and assigns it to the PersonalizationDetails field.
-func (o *ProductUpdate) SetPersonalizationDetails(v ProductAddPersonalizationDetails) {
-	o.PersonalizationDetails = &v
-}
-
 // GetPersonalizationQuestions returns the PersonalizationQuestions field value if set, zero value otherwise.
 func (o *ProductUpdate) GetPersonalizationQuestions() []ProductAddPersonalizationQuestionsInner {
 	if o == nil || IsNil(o.PersonalizationQuestions) {
@@ -3983,9 +3950,6 @@ func (o ProductUpdate) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ShopSectionId) {
 		toSerialize["shop_section_id"] = o.ShopSectionId
-	}
-	if !IsNil(o.PersonalizationDetails) {
-		toSerialize["personalization_details"] = o.PersonalizationDetails
 	}
 	if !IsNil(o.PersonalizationQuestions) {
 		toSerialize["personalization_questions"] = o.PersonalizationQuestions

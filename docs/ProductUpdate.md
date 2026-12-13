@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **PricesIncTax** | Pointer to **bool** | Indicates whether prices include tax. | [optional] [default to false]
 **Price** | Pointer to **float32** | Defines new product&#39;s price | [optional] 
 **OldPrice** | Pointer to **float32** | Defines product&#39;s old price | [optional] 
-**SpecialPrice** | Pointer to **float32** | Defines new product&#39;s special price | [optional] 
+**SpecialPrice** | Pointer to **float32** | Defines new product&#39;s special price.&lt;br/&gt;On Squarespace, 0 sets a sale price of 0 on a product that is on sale and is skipped with a warning on a product that is not on sale; null removes the special price | [optional] 
 **SpriceCreate** | Pointer to **string** | Defines the date of special price creation | [optional] 
 **SpriceExpire** | Pointer to **string** | Defines the term of special price offer duration | [optional] 
 **CostPrice** | Pointer to **float32** | Defines new product&#39;s cost price | [optional] 
@@ -98,8 +98,7 @@ Name | Type | Description | Notes
 **CheckProcessStatus** | Pointer to **bool** | Disable or enable check process status. Please note that the response will be slower due to additional requests to the store. | [optional] [default to false]
 **Specifics** | Pointer to [**[]ProductAddSpecificsInner**](ProductAddSpecificsInner.md) | An array of Item Specific Name/Value pairs used by the seller to provide descriptive details of an item in a structured manner.         The list of possible specifications can be obtained using the category.info method (additional_fields-&gt;product_specifics).         &lt;b&gt;The structure of the parameter is different for specific platforms.&lt;/b&gt; | [optional] 
 **ShopSectionId** | Pointer to **int32** | Add Shop Section Id | [optional] 
-**PersonalizationDetails** | Pointer to [**ProductAddPersonalizationDetails**](ProductAddPersonalizationDetails.md) |  | [optional] 
-**PersonalizationQuestions** | Pointer to [**[]ProductAddPersonalizationQuestionsInner**](ProductAddPersonalizationQuestionsInner.md) | Defines personalization questions for the listing as an array of question objects. Each question object supports the following fields: question_id (integer, nullable), question_text (string, 1-45 chars), instructions (string, nullable), question_type (string), required (boolean), max_allowed_characters (integer, nullable), max_allowed_files (integer, nullable), options (array, nullable). Cannot be used together with &lt;strong&gt;personalization_details&lt;/strong&gt;. | [optional] 
+**PersonalizationQuestions** | Pointer to [**[]ProductAddPersonalizationQuestionsInner**](ProductAddPersonalizationQuestionsInner.md) | Defines personalization questions for the listing as an array of question objects. Each question object supports the following fields: question_id (integer, nullable), question_text (string, 1-45 chars), instructions (string, 1-120 chars, nullable), question_type (string), required (boolean), max_allowed_characters (integer, nullable), max_allowed_files (integer, nullable), options (array, nullable), add_on_price (number, nullable). add_on_price is the price the buyer pays for the answer, in the shop currency, within the limits Etsy sets for it; Etsy accepts it on optional text_input questions only and rounds it to the decimal places of the shop currency. question_id is the ID of a question the listing has: Etsy changes it when the question changes. product.add does not use question_id and returns an error when it is not a positive integer. In product.update a question without question_id, or with a question_id the listing no longer has, is matched with the question of the listing that has the same question_text and question_type, when the listing and the request each have only one such question, and otherwise with a question of the listing that has the same values in all the fields but question_id and add_on_price; a matched question passed without add_on_price keeps its price, and add_on_price null removes the price. An empty array in product.update turns off the personalization of the listing. | [optional] 
 **ExternalProductLink** | Pointer to **string** | External product link | [optional] 
 **MarketplaceItemProperties** | Pointer to **string** | String containing the JSON representation of the supplied data | [optional] 
 **ManufacturerIds** | Pointer to **string** | A comma-separated list of manufacturer IDs. Retrieve the IDs from the cart.info method. | [optional] 
@@ -2479,31 +2478,6 @@ SetShopSectionId sets ShopSectionId field to given value.
 `func (o *ProductUpdate) HasShopSectionId() bool`
 
 HasShopSectionId returns a boolean if a field has been set.
-
-### GetPersonalizationDetails
-
-`func (o *ProductUpdate) GetPersonalizationDetails() ProductAddPersonalizationDetails`
-
-GetPersonalizationDetails returns the PersonalizationDetails field if non-nil, zero value otherwise.
-
-### GetPersonalizationDetailsOk
-
-`func (o *ProductUpdate) GetPersonalizationDetailsOk() (*ProductAddPersonalizationDetails, bool)`
-
-GetPersonalizationDetailsOk returns a tuple with the PersonalizationDetails field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetPersonalizationDetails
-
-`func (o *ProductUpdate) SetPersonalizationDetails(v ProductAddPersonalizationDetails)`
-
-SetPersonalizationDetails sets PersonalizationDetails field to given value.
-
-### HasPersonalizationDetails
-
-`func (o *ProductUpdate) HasPersonalizationDetails() bool`
-
-HasPersonalizationDetails returns a boolean if a field has been set.
 
 ### GetPersonalizationQuestions
 

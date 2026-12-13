@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **QuestionText** | **string** |  | 
-**Instructions** | Pointer to **string** |  | [optional] 
+**Instructions** | Pointer to **NullableString** |  | [optional] 
 **QuestionType** | **string** |  | 
 **Required** | **bool** |  | 
 **MaxAllowedCharacters** | Pointer to **NullableInt32** |  | [optional] 
@@ -76,6 +76,16 @@ SetInstructions sets Instructions field to given value.
 
 HasInstructions returns a boolean if a field has been set.
 
+### SetInstructionsNil
+
+`func (o *ProductAddPersonalizationQuestionsInner) SetInstructionsNil(b bool)`
+
+ SetInstructionsNil sets the value for Instructions to be an explicit nil
+
+### UnsetInstructions
+`func (o *ProductAddPersonalizationQuestionsInner) UnsetInstructions()`
+
+UnsetInstructions ensures that no value is present for Instructions, not even an explicit nil
 ### GetQuestionType
 
 `func (o *ProductAddPersonalizationQuestionsInner) GetQuestionType() string`
