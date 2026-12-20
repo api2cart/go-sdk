@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**OrderFulfillmentStatusList**](OrderAPI.md#OrderFulfillmentStatusList) | **Get** /order.fulfillment_status.list.json | order.fulfillment_status.list
 [**OrderInfo**](OrderAPI.md#OrderInfo) | **Get** /order.info.json | order.info
 [**OrderInvoiceAdd**](OrderAPI.md#OrderInvoiceAdd) | **Post** /order.invoice.add.json | order.invoice.add
+[**OrderInvoiceDelete**](OrderAPI.md#OrderInvoiceDelete) | **Delete** /order.invoice.delete.json | order.invoice.delete
 [**OrderInvoiceList**](OrderAPI.md#OrderInvoiceList) | **Get** /order.invoice.list.json | order.invoice.list
 [**OrderList**](OrderAPI.md#OrderList) | **Get** /order.list.json | order.list
 [**OrderPreestimateShippingList**](OrderAPI.md#OrderPreestimateShippingList) | **Post** /order.preestimate_shipping.list.json | order.preestimate_shipping.list
@@ -638,6 +639,76 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## OrderInvoiceDelete
+
+> AttributeValueDelete200Response OrderInvoiceDelete(ctx).Id(id).OrderId(orderId).StoreId(storeId).Execute()
+
+order.invoice.delete
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
+)
+
+func main() {
+	id := "10" // string | Defines the invoice to delete, specified by the id order.invoice.list gives
+	orderId := "25" // string | Defines the order of the invoice
+	storeId := "1" // string | Defines the store of the invoice. When not specified, the invoice is deleted whatever store it belongs to (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.OrderAPI.OrderInvoiceDelete(context.Background()).Id(id).OrderId(orderId).StoreId(storeId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `OrderAPI.OrderInvoiceDelete``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `OrderInvoiceDelete`: AttributeValueDelete200Response
+	fmt.Fprintf(os.Stdout, "Response from `OrderAPI.OrderInvoiceDelete`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiOrderInvoiceDeleteRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **string** | Defines the invoice to delete, specified by the id order.invoice.list gives | 
+ **orderId** | **string** | Defines the order of the invoice | 
+ **storeId** | **string** | Defines the store of the invoice. When not specified, the invoice is deleted whatever store it belongs to | 
+
+### Return type
+
+[**AttributeValueDelete200Response**](AttributeValueDelete200Response.md)
+
+### Authorization
+
+[StoreKeyAuth](../README.md#StoreKeyAuth), [ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

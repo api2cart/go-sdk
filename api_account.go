@@ -404,6 +404,7 @@ type ApiAccountConfigUpdateRequest struct {
 	shoplineSharedSecret *string
 	shopifyAccessToken *string
 	shopifyClientId *string
+	shopifyRefreshToken *string
 	shopifyApiKey *string
 	shopifyApiPassword *string
 	shopifySharedSecret *string
@@ -919,6 +920,12 @@ func (r ApiAccountConfigUpdateRequest) ShopifyAccessToken(shopifyAccessToken str
 // Shopify Client ID
 func (r ApiAccountConfigUpdateRequest) ShopifyClientId(shopifyClientId string) ApiAccountConfigUpdateRequest {
 	r.shopifyClientId = &shopifyClientId
+	return r
+}
+
+// Shopify refresh token of an expiring offline access token. API2Cart renews the token pair itself, so the pair must not be used or refreshed elsewhere once it is passed. When the app receives a new pair, pass it with account.config.update
+func (r ApiAccountConfigUpdateRequest) ShopifyRefreshToken(shopifyRefreshToken string) ApiAccountConfigUpdateRequest {
+	r.shopifyRefreshToken = &shopifyRefreshToken
 	return r
 }
 
@@ -1852,6 +1859,9 @@ func (a *AccountAPIService) AccountConfigUpdateExecute(r ApiAccountConfigUpdateR
 	}
 	if r.shopifyClientId != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "shopify_client_id", r.shopifyClientId, "form", "")
+	}
+	if r.shopifyRefreshToken != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "shopify_refresh_token", r.shopifyRefreshToken, "form", "")
 	}
 	if r.shopifyApiKey != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "shopify_api_key", r.shopifyApiKey, "form", "")

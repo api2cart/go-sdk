@@ -38,6 +38,7 @@ Name | Type | Description | Notes
 **InventoryLevel** | Pointer to **NullableFloat32** |  | [optional] 
 **Inventory** | Pointer to [**[]ProductInventory**](ProductInventory.md) |  | [optional] 
 **MinQuantity** | Pointer to **NullableFloat32** |  | [optional] 
+**MaxQuantity** | Pointer to **NullableFloat32** |  | [optional] 
 **LowStockThreshold** | Pointer to **NullableFloat32** |  | [optional] 
 **DefaultQtyInPack** | Pointer to **NullableFloat32** |  | [optional] 
 **IsQtyInPackFixed** | Pointer to **NullableBool** |  | [optional] 
@@ -1204,6 +1205,41 @@ HasMinQuantity returns a boolean if a field has been set.
 `func (o *Child) UnsetMinQuantity()`
 
 UnsetMinQuantity ensures that no value is present for MinQuantity, not even an explicit nil
+### GetMaxQuantity
+
+`func (o *Child) GetMaxQuantity() float32`
+
+GetMaxQuantity returns the MaxQuantity field if non-nil, zero value otherwise.
+
+### GetMaxQuantityOk
+
+`func (o *Child) GetMaxQuantityOk() (*float32, bool)`
+
+GetMaxQuantityOk returns a tuple with the MaxQuantity field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMaxQuantity
+
+`func (o *Child) SetMaxQuantity(v float32)`
+
+SetMaxQuantity sets MaxQuantity field to given value.
+
+### HasMaxQuantity
+
+`func (o *Child) HasMaxQuantity() bool`
+
+HasMaxQuantity returns a boolean if a field has been set.
+
+### SetMaxQuantityNil
+
+`func (o *Child) SetMaxQuantityNil(b bool)`
+
+ SetMaxQuantityNil sets the value for MaxQuantity to be an explicit nil
+
+### UnsetMaxQuantity
+`func (o *Child) UnsetMaxQuantity()`
+
+UnsetMaxQuantity ensures that no value is present for MaxQuantity, not even an explicit nil
 ### GetLowStockThreshold
 
 `func (o *Child) GetLowStockThreshold() float32`

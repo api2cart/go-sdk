@@ -26,7 +26,7 @@ Name | Type | Description | Notes
 **StoresIds** | Pointer to **string** | Assign product to the stores that is specified by comma-separated stores&#39; id | [optional] 
 **LangId** | Pointer to **string** | Language id | [optional] 
 **OldPrice** | Pointer to **float32** | Defines product&#39;s old price | [optional] 
-**SpecialPrice** | Pointer to **float32** | Defines product&#39;s special price that has to be added | [optional] 
+**SpecialPrice** | Pointer to **float32** | Defines product&#39;s special price that has to be added.&lt;br/&gt;On Squarespace, 0 and a value that rounds to 0 at the precision of the store currency are skipped with a warning | [optional] 
 **WholesalePrice** | Pointer to **float32** | This parameter is deprecated. Please use the &lt;strong&gt;old_price&lt;/strong&gt; parameter instead. | [optional] 
 **CostPrice** | Pointer to **float32** | Defines new product&#39;s cost price | [optional] 
 **FixedCostShippingPrice** | Pointer to **float32** | Specifies product&#39;s fixed cost shipping price | [optional] 

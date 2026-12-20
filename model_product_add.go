@@ -66,7 +66,7 @@ type ProductAdd struct {
 	LangId *string `json:"lang_id,omitempty"`
 	// Defines product's old price
 	OldPrice *float32 `json:"old_price,omitempty"`
-	// Defines product's special price that has to be added
+	// Defines product's special price that has to be added.<br/>On Squarespace, 0 and a value that rounds to 0 at the precision of the store currency are skipped with a warning
 	SpecialPrice *float32 `json:"special_price,omitempty"`
 	// This parameter is deprecated. Please use the <strong>old_price</strong> parameter instead.
 	WholesalePrice *float32 `json:"wholesale_price,omitempty"`

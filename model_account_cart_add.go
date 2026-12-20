@@ -206,6 +206,8 @@ type AccountCartAdd struct {
 	ShopifyAccessToken *string `json:"shopify_access_token,omitempty"`
 	// Shopify Client ID
 	ShopifyClientId *string `json:"shopify_client_id,omitempty"`
+	// Shopify refresh token of an expiring offline access token. API2Cart renews the token pair itself, so the pair must not be used or refreshed elsewhere once it is passed. When the app receives a new pair, pass it with account.config.update
+	ShopifyRefreshToken *string `json:"shopify_refresh_token,omitempty"`
 	// Shopify API Key
 	ShopifyApiKey *string `json:"shopify_api_key,omitempty"`
 	// Shopify API Password
@@ -3394,6 +3396,38 @@ func (o *AccountCartAdd) HasShopifyClientId() bool {
 // SetShopifyClientId gets a reference to the given string and assigns it to the ShopifyClientId field.
 func (o *AccountCartAdd) SetShopifyClientId(v string) {
 	o.ShopifyClientId = &v
+}
+
+// GetShopifyRefreshToken returns the ShopifyRefreshToken field value if set, zero value otherwise.
+func (o *AccountCartAdd) GetShopifyRefreshToken() string {
+	if o == nil || IsNil(o.ShopifyRefreshToken) {
+		var ret string
+		return ret
+	}
+	return *o.ShopifyRefreshToken
+}
+
+// GetShopifyRefreshTokenOk returns a tuple with the ShopifyRefreshToken field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AccountCartAdd) GetShopifyRefreshTokenOk() (*string, bool) {
+	if o == nil || IsNil(o.ShopifyRefreshToken) {
+		return nil, false
+	}
+	return o.ShopifyRefreshToken, true
+}
+
+// HasShopifyRefreshToken returns a boolean if a field has been set.
+func (o *AccountCartAdd) HasShopifyRefreshToken() bool {
+	if o != nil && !IsNil(o.ShopifyRefreshToken) {
+		return true
+	}
+
+	return false
+}
+
+// SetShopifyRefreshToken gets a reference to the given string and assigns it to the ShopifyRefreshToken field.
+func (o *AccountCartAdd) SetShopifyRefreshToken(v string) {
+	o.ShopifyRefreshToken = &v
 }
 
 // GetShopifyApiKey returns the ShopifyApiKey field value if set, zero value otherwise.
@@ -6751,6 +6785,9 @@ func (o AccountCartAdd) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ShopifyClientId) {
 		toSerialize["shopify_client_id"] = o.ShopifyClientId
+	}
+	if !IsNil(o.ShopifyRefreshToken) {
+		toSerialize["shopify_refresh_token"] = o.ShopifyRefreshToken
 	}
 	if !IsNil(o.ShopifyApiKey) {
 		toSerialize["shopify_api_key"] = o.ShopifyApiKey

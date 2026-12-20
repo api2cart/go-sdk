@@ -54,6 +54,7 @@ type Child struct {
 	InventoryLevel NullableFloat32 `json:"inventory_level,omitempty"`
 	Inventory []ProductInventory `json:"inventory,omitempty"`
 	MinQuantity NullableFloat32 `json:"min_quantity,omitempty"`
+	MaxQuantity NullableFloat32 `json:"max_quantity,omitempty"`
 	LowStockThreshold NullableFloat32 `json:"low_stock_threshold,omitempty"`
 	DefaultQtyInPack NullableFloat32 `json:"default_qty_in_pack,omitempty"`
 	IsQtyInPackFixed NullableBool `json:"is_qty_in_pack_fixed,omitempty"`
@@ -1457,6 +1458,48 @@ func (o *Child) UnsetMinQuantity() {
 	o.MinQuantity.Unset()
 }
 
+// GetMaxQuantity returns the MaxQuantity field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Child) GetMaxQuantity() float32 {
+	if o == nil || IsNil(o.MaxQuantity.Get()) {
+		var ret float32
+		return ret
+	}
+	return *o.MaxQuantity.Get()
+}
+
+// GetMaxQuantityOk returns a tuple with the MaxQuantity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Child) GetMaxQuantityOk() (*float32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MaxQuantity.Get(), o.MaxQuantity.IsSet()
+}
+
+// HasMaxQuantity returns a boolean if a field has been set.
+func (o *Child) HasMaxQuantity() bool {
+	if o != nil && o.MaxQuantity.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxQuantity gets a reference to the given NullableFloat32 and assigns it to the MaxQuantity field.
+func (o *Child) SetMaxQuantity(v float32) {
+	o.MaxQuantity.Set(&v)
+}
+// SetMaxQuantityNil sets the value for MaxQuantity to be an explicit nil
+func (o *Child) SetMaxQuantityNil() {
+	o.MaxQuantity.Set(nil)
+}
+
+// UnsetMaxQuantity ensures that no value is present for MaxQuantity, not even an explicit nil
+func (o *Child) UnsetMaxQuantity() {
+	o.MaxQuantity.Unset()
+}
+
 // GetLowStockThreshold returns the LowStockThreshold field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Child) GetLowStockThreshold() float32 {
 	if o == nil || IsNil(o.LowStockThreshold.Get()) {
@@ -2212,6 +2255,9 @@ func (o Child) ToMap() (map[string]interface{}, error) {
 	}
 	if o.MinQuantity.IsSet() {
 		toSerialize["min_quantity"] = o.MinQuantity.Get()
+	}
+	if o.MaxQuantity.IsSet() {
+		toSerialize["max_quantity"] = o.MaxQuantity.Get()
 	}
 	if o.LowStockThreshold.IsSet() {
 		toSerialize["low_stock_threshold"] = o.LowStockThreshold.Get()

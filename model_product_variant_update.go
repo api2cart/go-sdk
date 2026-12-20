@@ -84,7 +84,7 @@ type ProductVariantUpdate struct {
 	PricesIncTax *bool `json:"prices_inc_tax,omitempty"`
 	// Defines new product's variant price
 	Price *float32 `json:"price,omitempty"`
-	// Defines new product's variant special price
+	// Defines new product's variant special price.<br/>On Squarespace, 0 sets a sale price of 0 on a variant that is on sale and is skipped with a warning on a variant that is not on sale; null removes the special price
 	SpecialPrice *float32 `json:"special_price,omitempty"`
 	// Defines new product's retail price
 	RetailPrice *float32 `json:"retail_price,omitempty"`

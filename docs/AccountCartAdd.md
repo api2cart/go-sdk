@@ -96,6 +96,7 @@ Name | Type | Description | Notes
 **ShoplineSharedSecret** | Pointer to **string** | Shopline Shared Secret | [optional] 
 **ShopifyAccessToken** | Pointer to **string** | Access token authorizing the app to access resources on behalf of a user | [optional] 
 **ShopifyClientId** | Pointer to **string** | Shopify Client ID | [optional] 
+**ShopifyRefreshToken** | Pointer to **string** | Shopify refresh token of an expiring offline access token. API2Cart renews the token pair itself, so the pair must not be used or refreshed elsewhere once it is passed. When the app receives a new pair, pass it with account.config.update | [optional] 
 **ShopifyApiKey** | Pointer to **string** | Shopify API Key | [optional] 
 **ShopifyApiPassword** | Pointer to **string** | Shopify API Password | [optional] 
 **ShopifySharedSecret** | Pointer to **string** | Shared secret | [optional] 
@@ -2506,6 +2507,31 @@ SetShopifyClientId sets ShopifyClientId field to given value.
 `func (o *AccountCartAdd) HasShopifyClientId() bool`
 
 HasShopifyClientId returns a boolean if a field has been set.
+
+### GetShopifyRefreshToken
+
+`func (o *AccountCartAdd) GetShopifyRefreshToken() string`
+
+GetShopifyRefreshToken returns the ShopifyRefreshToken field if non-nil, zero value otherwise.
+
+### GetShopifyRefreshTokenOk
+
+`func (o *AccountCartAdd) GetShopifyRefreshTokenOk() (*string, bool)`
+
+GetShopifyRefreshTokenOk returns a tuple with the ShopifyRefreshToken field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetShopifyRefreshToken
+
+`func (o *AccountCartAdd) SetShopifyRefreshToken(v string)`
+
+SetShopifyRefreshToken sets ShopifyRefreshToken field to given value.
+
+### HasShopifyRefreshToken
+
+`func (o *AccountCartAdd) HasShopifyRefreshToken() bool`
+
+HasShopifyRefreshToken returns a boolean if a field has been set.
 
 ### GetShopifyApiKey
 
