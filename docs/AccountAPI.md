@@ -219,7 +219,7 @@ func main() {
 	ebayAccessToken := "v^1.1#i ... AjRV4yNjA=" // string | Used to authenticate API requests. (optional)
 	ebayRefreshToken := "v^1.1#i ... rAewqVasdA=" // string | Used to renew the access token. (optional)
 	ebayEnvironment := "sandbox" // string | eBay environment (optional)
-	ebaySiteId := int32(101) // int32 | eBay global ID (optional) (default to 0)
+	ebaySiteId := int32(101) // int32 | eBay global ID (optional)
 	ecwidAcessToken := "igse8e4rdmzkxdi937qe69d59en1imw" // string | Access token authorizing the app to access resources on behalf of a user (optional)
 	ecwidStoreId := "1" // string | Store Id (optional)
 	lazadaAppId := "112577" // string | Lazada App ID (optional)
@@ -430,7 +430,7 @@ Name | Type | Description  | Notes
  **ebayAccessToken** | **string** | Used to authenticate API requests. | 
  **ebayRefreshToken** | **string** | Used to renew the access token. | 
  **ebayEnvironment** | **string** | eBay environment | 
- **ebaySiteId** | **int32** | eBay global ID | [default to 0]
+ **ebaySiteId** | **int32** | eBay global ID | 
  **ecwidAcessToken** | **string** | Access token authorizing the app to access resources on behalf of a user | 
  **ecwidStoreId** | **string** | Store Id | 
  **lazadaAppId** | **string** | Lazada App ID | 

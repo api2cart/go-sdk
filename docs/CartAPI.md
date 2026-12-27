@@ -22,6 +22,7 @@ Method | HTTP request | Description
 [**CartMetaDataUnset**](CartAPI.md#CartMetaDataUnset) | **Delete** /cart.meta_data.unset.json | cart.meta_data.unset
 [**CartMethods**](CartAPI.md#CartMethods) | **Get** /cart.methods.json | cart.methods
 [**CartPluginList**](CartAPI.md#CartPluginList) | **Get** /cart.plugin.list.json | cart.plugin.list
+[**CartProxyCall**](CartAPI.md#CartProxyCall) | **Post** /cart.proxy_call.json | cart.proxy_call
 [**CartScriptAdd**](CartAPI.md#CartScriptAdd) | **Post** /cart.script.add.json | cart.script.add
 [**CartScriptDelete**](CartAPI.md#CartScriptDelete) | **Delete** /cart.script.delete.json | cart.script.delete
 [**CartScriptList**](CartAPI.md#CartScriptList) | **Get** /cart.script.list.json | cart.script.list
@@ -1357,6 +1358,72 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CartProxyCall
+
+> ModelResponseCartProxyCall CartProxyCall(ctx).CartProxyCall(cartProxyCall).Execute()
+
+cart.proxy_call
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/GIT_USER_ID/GIT_REPO_ID"
+)
+
+func main() {
+	cartProxyCall := *openapiclient.NewCartProxyCall("HttpMethod_example", "Path_example") // CartProxyCall | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.CartAPI.CartProxyCall(context.Background()).CartProxyCall(cartProxyCall).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `CartAPI.CartProxyCall``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CartProxyCall`: ModelResponseCartProxyCall
+	fmt.Fprintf(os.Stdout, "Response from `CartAPI.CartProxyCall`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCartProxyCallRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **cartProxyCall** | [**CartProxyCall**](CartProxyCall.md) |  | 
+
+### Return type
+
+[**ModelResponseCartProxyCall**](ModelResponseCartProxyCall.md)
+
+### Authorization
+
+[StoreKeyAuth](../README.md#StoreKeyAuth), [ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

@@ -604,6 +604,7 @@ type ApiOrderCountRequest struct {
 	financialStatusIds *[]string
 	fulfillmentChannel *string
 	fulfillmentStatus *string
+	returnStatus *string
 	shippingMethod *string
 	deliveryMethod *string
 	tags *string
@@ -685,6 +686,12 @@ func (r ApiOrderCountRequest) FulfillmentChannel(fulfillmentChannel string) ApiO
 // Create order with fulfillment status
 func (r ApiOrderCountRequest) FulfillmentStatus(fulfillmentStatus string) ApiOrderCountRequest {
 	r.fulfillmentStatus = &fulfillmentStatus
+	return r
+}
+
+// Counts orders quantity specified by return status
+func (r ApiOrderCountRequest) ReturnStatus(returnStatus string) ApiOrderCountRequest {
+	r.returnStatus = &returnStatus
 	return r
 }
 
@@ -839,6 +846,9 @@ func (a *OrderAPIService) OrderCountExecute(r ApiOrderCountRequest) (*ModelRespo
 	}
 	if r.fulfillmentStatus != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "fulfillment_status", r.fulfillmentStatus, "form", "")
+	}
+	if r.returnStatus != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "return_status", r.returnStatus, "form", "")
 	}
 	if r.shippingMethod != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "shipping_method", r.shippingMethod, "form", "")

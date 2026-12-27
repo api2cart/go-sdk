@@ -153,6 +153,8 @@ type ProductAdd struct {
 	ImageUrl *string `json:"image_url,omitempty"`
 	// Defines image's name
 	ImageName *string `json:"image_name,omitempty"`
+	// Content (body) of the image file encoded in base64, an alternative to image_url. Can't be used together with image_url
+	ImageContent *string `json:"image_content,omitempty"`
 	// Image Url
 	AdditionalImageUrls []string `json:"additional_image_urls,omitempty"`
 	// File Url
@@ -2457,6 +2459,38 @@ func (o *ProductAdd) HasImageName() bool {
 // SetImageName gets a reference to the given string and assigns it to the ImageName field.
 func (o *ProductAdd) SetImageName(v string) {
 	o.ImageName = &v
+}
+
+// GetImageContent returns the ImageContent field value if set, zero value otherwise.
+func (o *ProductAdd) GetImageContent() string {
+	if o == nil || IsNil(o.ImageContent) {
+		var ret string
+		return ret
+	}
+	return *o.ImageContent
+}
+
+// GetImageContentOk returns a tuple with the ImageContent field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProductAdd) GetImageContentOk() (*string, bool) {
+	if o == nil || IsNil(o.ImageContent) {
+		return nil, false
+	}
+	return o.ImageContent, true
+}
+
+// HasImageContent returns a boolean if a field has been set.
+func (o *ProductAdd) HasImageContent() bool {
+	if o != nil && !IsNil(o.ImageContent) {
+		return true
+	}
+
+	return false
+}
+
+// SetImageContent gets a reference to the given string and assigns it to the ImageContent field.
+func (o *ProductAdd) SetImageContent(v string) {
+	o.ImageContent = &v
 }
 
 // GetAdditionalImageUrls returns the AdditionalImageUrls field value if set, zero value otherwise.
@@ -4802,6 +4836,9 @@ func (o ProductAdd) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ImageName) {
 		toSerialize["image_name"] = o.ImageName
+	}
+	if !IsNil(o.ImageContent) {
+		toSerialize["image_content"] = o.ImageContent
 	}
 	if !IsNil(o.AdditionalImageUrls) {
 		toSerialize["additional_image_urls"] = o.AdditionalImageUrls

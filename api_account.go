@@ -1784,9 +1784,6 @@ func (a *AccountAPIService) AccountConfigUpdateExecute(r ApiAccountConfigUpdateR
 	}
 	if r.ebaySiteId != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "ebay_site_id", r.ebaySiteId, "form", "")
-	} else {
-		var defaultValue int32 = 0
-		r.ebaySiteId = &defaultValue
 	}
 	if r.ecwidAcessToken != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "ecwid_acess_token", r.ecwidAcessToken, "form", "")

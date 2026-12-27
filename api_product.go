@@ -1752,6 +1752,7 @@ type ApiProductChildItemListRequest struct {
 	createdTo *string
 	modifiedFrom *string
 	modifiedTo *string
+	groupIds *string
 	returnGlobal *bool
 	responseFields *string
 	params *string
@@ -1854,6 +1855,12 @@ func (r ApiProductChildItemListRequest) ModifiedFrom(modifiedFrom string) ApiPro
 // Retrieve entities to their modification date
 func (r ApiProductChildItemListRequest) ModifiedTo(modifiedTo string) ApiProductChildItemListRequest {
 	r.modifiedTo = &modifiedTo
+	return r
+}
+
+// Retrieves the prices of price lists in advanced_price only for the customer groups specified by their ids; 0 stands for the price lists assigned to no group. Filters only the items of advanced_price, not the child items themselves
+func (r ApiProductChildItemListRequest) GroupIds(groupIds string) ApiProductChildItemListRequest {
+	r.groupIds = &groupIds
 	return r
 }
 
@@ -1992,6 +1999,9 @@ func (a *ProductAPIService) ProductChildItemListExecute(r ApiProductChildItemLis
 	}
 	if r.modifiedTo != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "modified_to", r.modifiedTo, "form", "")
+	}
+	if r.groupIds != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "group_ids", r.groupIds, "form", "")
 	}
 	if r.returnGlobal != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "return_global", r.returnGlobal, "form", "")

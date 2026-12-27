@@ -70,6 +70,7 @@ Name | Type | Description | Notes
 **BrandName** | Pointer to **string** | Defines product brand name | [optional] 
 **ImageUrl** | Pointer to **string** | Image Url | [optional] 
 **ImageName** | Pointer to **string** | Defines image&#39;s name | [optional] 
+**ImageContent** | Pointer to **string** | Content (body) of the image file encoded in base64, an alternative to image_url. Can&#39;t be used together with image_url | [optional] 
 **AdditionalImageUrls** | Pointer to **[]string** | Image Url | [optional] 
 **Files** | Pointer to [**[]ProductAddFilesInner**](ProductAddFilesInner.md) | File Url | [optional] 
 **SizeChart** | Pointer to [**ProductAddSizeChart**](ProductAddSizeChart.md) |  | [optional] 
@@ -1786,6 +1787,31 @@ SetImageName sets ImageName field to given value.
 `func (o *ProductAdd) HasImageName() bool`
 
 HasImageName returns a boolean if a field has been set.
+
+### GetImageContent
+
+`func (o *ProductAdd) GetImageContent() string`
+
+GetImageContent returns the ImageContent field if non-nil, zero value otherwise.
+
+### GetImageContentOk
+
+`func (o *ProductAdd) GetImageContentOk() (*string, bool)`
+
+GetImageContentOk returns a tuple with the ImageContent field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetImageContent
+
+`func (o *ProductAdd) SetImageContent(v string)`
+
+SetImageContent sets ImageContent field to given value.
+
+### HasImageContent
+
+`func (o *ProductAdd) HasImageContent() bool`
+
+HasImageContent returns a boolean if a field has been set.
 
 ### GetAdditionalImageUrls
 

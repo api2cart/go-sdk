@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **PricesIncTax** | Pointer to **bool** | Indicates whether prices include tax. | [optional] [default to false]
 **Price** | Pointer to **float32** | Defines new product&#39;s price | [optional] 
 **OldPrice** | Pointer to **float32** | Defines product&#39;s old price | [optional] 
-**SpecialPrice** | Pointer to **float32** | Defines new product&#39;s special price.&lt;br/&gt;On Squarespace, 0 sets a sale price of 0 on a product that is on sale and is skipped with a warning on a product that is not on sale; null removes the special price | [optional] 
+**SpecialPrice** | Pointer to **float32** | Defines new product&#39;s special price.&lt;br/&gt;On Squarespace, 0 sets a sale price of 0 on a product that is on sale and is skipped with a warning on a product that is not on sale; null removes the special price&lt;br/&gt;On Shopify, null removes the special price: the old price becomes the price unless price is passed; with old_price, null is skipped with a warning | [optional] 
 **SpriceCreate** | Pointer to **string** | Defines the date of special price creation | [optional] 
 **SpriceExpire** | Pointer to **string** | Defines the term of special price offer duration | [optional] 
 **CostPrice** | Pointer to **float32** | Defines new product&#39;s cost price | [optional] 

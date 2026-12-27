@@ -3335,6 +3335,144 @@ func (a *CartAPIService) CartPluginListExecute(r ApiCartPluginListRequest) (*Car
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiCartProxyCallRequest struct {
+	ctx context.Context
+	ApiService *CartAPIService
+	cartProxyCall *CartProxyCall
+}
+
+func (r ApiCartProxyCallRequest) CartProxyCall(cartProxyCall CartProxyCall) ApiCartProxyCallRequest {
+	r.cartProxyCall = &cartProxyCall
+	return r
+}
+
+func (r ApiCartProxyCallRequest) Execute() (*ModelResponseCartProxyCall, *http.Response, error) {
+	return r.ApiService.CartProxyCallExecute(r)
+}
+
+/*
+CartProxyCall cart.proxy_call
+
+Send a request to the API of the platform through API2Cart, which adds the store address and the credentials of the connection. The response of the platform is returned: its HTTP status, its body as it came and the following headers, with their names in lower case: <code>content-type</code>, <code>content-language</code>, <code>date</code>, <code>link</code>, <code>location</code>, <code>retry-after</code>. A response body larger than 10485760 bytes or not in UTF-8 is not returned. The request may be up to 60000 bytes. The method is available to the accounts whose plan includes the 'Proxy Call' feature; to activate it, please contact our support team. When <code>idempotency_key</code> is sent, the response of the platform is kept for it whatever the status, except for <code>401</code>, <code>429</code>: with these the platform did not process the request, so a request repeated with the same key is sent to the platform again.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiCartProxyCallRequest
+*/
+func (a *CartAPIService) CartProxyCall(ctx context.Context) ApiCartProxyCallRequest {
+	return ApiCartProxyCallRequest{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return ModelResponseCartProxyCall
+func (a *CartAPIService) CartProxyCallExecute(r ApiCartProxyCallRequest) (*ModelResponseCartProxyCall, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ModelResponseCartProxyCall
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CartAPIService.CartProxyCall")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/cart.proxy_call.json"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.cartProxyCall == nil {
+		return localVarReturnValue, nil, reportError("cartProxyCall is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.cartProxyCall
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["StoreKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["x-store-key"] = key
+			}
+		}
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["ApiKeyAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["x-api-key"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiCartScriptAddRequest struct {
 	ctx context.Context
 	ApiService *CartAPIService

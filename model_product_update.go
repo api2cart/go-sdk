@@ -38,7 +38,7 @@ type ProductUpdate struct {
 	Price *float32 `json:"price,omitempty"`
 	// Defines product's old price
 	OldPrice *float32 `json:"old_price,omitempty"`
-	// Defines new product's special price.<br/>On Squarespace, 0 sets a sale price of 0 on a product that is on sale and is skipped with a warning on a product that is not on sale; null removes the special price
+	// Defines new product's special price.<br/>On Squarespace, 0 sets a sale price of 0 on a product that is on sale and is skipped with a warning on a product that is not on sale; null removes the special price<br/>On Shopify, null removes the special price: the old price becomes the price unless price is passed; with old_price, null is skipped with a warning
 	SpecialPrice *float32 `json:"special_price,omitempty"`
 	// Defines the date of special price creation
 	SpriceCreate *string `json:"sprice_create,omitempty"`

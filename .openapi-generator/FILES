@@ -97,6 +97,8 @@ docs/CartMetaData.md
 docs/CartPickupLocation.md
 docs/CartPluginList200Response.md
 docs/CartPluginList200ResponseResult.md
+docs/CartProxyCall.md
+docs/CartProxyCallQueryInner.md
 docs/CartScriptAdd200Response.md
 docs/CartScriptAdd200ResponseResult.md
 docs/CartShippingMethod.md
@@ -157,6 +159,7 @@ docs/CustomerWishList.md
 docs/CustomerWishListItem.md
 docs/Discount.md
 docs/GiftCard.md
+docs/HttpHeader.md
 docs/Image.md
 docs/Info.md
 docs/Language.md
@@ -178,6 +181,7 @@ docs/ModelResponseCartGiftCardList.md
 docs/ModelResponseCartGiftcardCount.md
 docs/ModelResponseCartMetaDataList.md
 docs/ModelResponseCartMethods.md
+docs/ModelResponseCartProxyCall.md
 docs/ModelResponseCartScriptList.md
 docs/ModelResponseCartShippingZonesList.md
 docs/ModelResponseCategoryAssign.md
@@ -420,6 +424,7 @@ docs/ResponseCartGiftcardCountResult.md
 docs/ResponseCartGiftcardListResult.md
 docs/ResponseCartMetaDataListResult.md
 docs/ResponseCartMethodsResult.md
+docs/ResponseCartProxyCallResult.md
 docs/ResponseCartScriptListResult.md
 docs/ResponseCartShippingZonesListResult.md
 docs/ResponseCategoryAssignResult.md
@@ -571,6 +576,8 @@ model_cart_meta_data.go
 model_cart_pickup_location.go
 model_cart_plugin_list_200_response.go
 model_cart_plugin_list_200_response_result.go
+model_cart_proxy_call.go
+model_cart_proxy_call_query_inner.go
 model_cart_script_add_200_response.go
 model_cart_script_add_200_response_result.go
 model_cart_shipping_method.go
@@ -629,6 +636,7 @@ model_customer_wish_list.go
 model_customer_wish_list_item.go
 model_discount.go
 model_gift_card.go
+model_http_header.go
 model_image.go
 model_info.go
 model_language.go
@@ -649,6 +657,7 @@ model_model_response_cart_gift_card_list.go
 model_model_response_cart_giftcard_count.go
 model_model_response_cart_meta_data_list.go
 model_model_response_cart_methods.go
+model_model_response_cart_proxy_call.go
 model_model_response_cart_script_list.go
 model_model_response_cart_shipping_zones_list.go
 model_model_response_category_assign.go
@@ -889,6 +898,7 @@ model_response_cart_giftcard_count_result.go
 model_response_cart_giftcard_list_result.go
 model_response_cart_meta_data_list_result.go
 model_response_cart_methods_result.go
+model_response_cart_proxy_call_result.go
 model_response_cart_script_list_result.go
 model_response_cart_shipping_zones_list_result.go
 model_response_category_assign_result.go
